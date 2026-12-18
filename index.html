@@ -417,6 +417,39 @@ header{
 .lightbox-next{right:-54px}
 @media(max-width:600px){.lightbox-prev{left:8px}.lightbox-next{right:8px}}
 
+
+/* ── TRANG CHI TIẾT TÁC PHẨM ── */
+.product-page{position:fixed;inset:0;z-index:1100;background:#fffaf4;color:#302b25;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease;color-scheme:light}
+.product-page.open{opacity:1;visibility:visible;pointer-events:auto}
+.product-page-inner{width:min(1320px,100%);margin:0 auto;padding:clamp(14px,3vw,34px)}
+.product-page-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(18px,3vw,32px)}
+.product-back{display:inline-flex;align-items:center;gap:8px;border:1px solid #e3d8c9;background:#fff;color:#315f91;border-radius:999px;padding:10px 16px;font:600 .9rem var(--font-main);cursor:pointer}
+.product-page-brand{font-weight:700;color:#315f91;font-size:.9rem}
+.product-detail-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:clamp(22px,4vw,58px);align-items:start}
+.product-visual{min-width:0}
+.product-main-media{height:min(72vh,820px);min-height:360px;background:#f3ede4;border:1px solid #e5dacb;border-radius:22px;display:grid;place-items:center;overflow:hidden;position:relative}
+.product-main-media img,.product-main-media video{width:100%;height:100%;object-fit:contain;display:block}
+.product-thumbs{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 5px;scrollbar-width:thin}
+.product-thumb{flex:0 0 82px;width:82px;height:100px;padding:3px;border:1px solid #e2d7c8;border-radius:12px;background:#fff;overflow:hidden;cursor:pointer}
+.product-thumb.active{border:2px solid #315f91;box-shadow:0 0 0 2px #315f9122}
+.product-thumb img,.product-thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.product-information{position:sticky;top:22px;min-width:0;padding:clamp(8px,1.5vw,18px) 0}
+.product-eyebrow{font-size:.72rem;letter-spacing:.12em;font-weight:800;color:#8b755d;text-transform:uppercase;margin-bottom:12px}
+.product-detail-title{font:700 clamp(1.65rem,3vw,2.65rem)/1.18 var(--font-display);color:#315f91;margin:0 0 14px;overflow-wrap:anywhere}
+.product-detail-meta{display:flex;flex-wrap:wrap;gap:9px 18px;padding:13px 0;border-top:1px solid #e6ddcf;border-bottom:1px solid #e6ddcf;color:#71695f;font-size:.86rem}
+.product-detail-description{white-space:pre-wrap;line-height:1.8;color:#514a42;font-size:.96rem;margin:20px 0 24px;overflow-wrap:anywhere}
+.product-detail-note{background:#f3eee6;border:1px solid #e6ddcf;border-radius:14px;padding:14px 16px;color:#665b4e;font-size:.83rem;line-height:1.65;margin-bottom:22px}
+.product-detail-actions{display:flex;flex-wrap:wrap;gap:10px}
+.product-detail-action{min-height:48px;padding:12px 18px;border-radius:13px;border:1px solid #315f91;background:#315f91;color:#fff;font:700 .9rem var(--font-main);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .16s,background .16s}
+.product-detail-action.secondary{background:#edf3fa;color:#315f91;border-color:#cbd9e8}
+.product-detail-action:hover{transform:translateY(-2px);background:#244d7b;color:#fff}
+.product-detail-action.secondary:hover{background:#dce8f5;color:#244d7b}
+.product-detail-admin{display:flex;gap:8px;margin-top:22px}
+.product-detail-admin:empty{display:none}
+.product-page .material-symbols-rounded{font-size:20px}
+@media(max-width:760px){.product-detail-layout{grid-template-columns:minmax(0,1fr);gap:14px}.product-main-media{height:min(62vh,680px);min-height:280px;border-radius:16px}.product-information{position:static;padding:8px 2px 28px}.product-detail-title{font-size:1.65rem}.product-thumbs{gap:8px}.product-thumb{flex-basis:68px;width:68px;height:84px}.product-page-inner{padding:12px 14px 28px}}
+@media(max-width:380px){.product-detail-actions{display:grid;grid-template-columns:1fr}.product-detail-action{width:100%}.product-main-media{min-height:240px}}
+
 /* ── ADMIN FAB ── */
 .admin-fab{position:fixed;bottom:28px;right:28px;z-index:200;width:60px;height:60px;border-radius:18px;border:none;background:var(--color-primary);color:var(--color-on-primary);font-size:1.5rem;cursor:pointer;box-shadow:0 6px 24px var(--color-shadow-lg);transition:all var(--transition);display:grid;place-items:center}
 .admin-fab:hover{transform:translateY(-3px) rotate(15deg);box-shadow:0 12px 32px var(--color-shadow-lg)}
@@ -1203,7 +1236,6 @@ body.nav-open{overflow:hidden;touch-action:none}
     <div class="nav-links">
       <a class="nav-link active" href="#heroSection">Trang chủ</a>
       <a class="nav-link" href="#gallerySection">Bộ sưu tập</a>
-      <a class="nav-link" id="navProcessLink" href="#processSection" hidden>Video &amp; quá trình</a>
     </div>
 
 
@@ -1225,7 +1257,6 @@ body.nav-open{overflow:hidden;touch-action:none}
   </div>
   <a class="nav-drawer-link" href="#heroSection">Trang chủ</a>
   <a class="nav-drawer-link" href="#gallerySection">Bộ sưu tập</a>
-  <a class="nav-drawer-link" id="navProcessLinkMobile" href="#processSection" hidden>Video &amp; quá trình</a>
 </div>
 <div class="setup-notice" id="backendNotice" hidden role="status"></div>
 
@@ -1256,11 +1287,32 @@ body.nav-open{overflow:hidden;touch-action:none}
   </div>
 </main>
 
-<!-- G.3 — QUÁ TRÌNH SÁNG TÁC: chỉ hiện khi có media role='process' thật -->
-<section class="process-section" id="processSection" hidden>
-  <h2 class="section-title">Quá trình sáng tác</h2>
-  <p class="process-sub">Những khoảnh khắc phía sau mỗi tác phẩm — từ nét bút đầu tiên đến khi hoàn thiện.</p>
-  <div class="process-grid" id="processGrid"></div>
+<!-- TRANG CHI TIẾT TÁC PHẨM -->
+<section class="product-page" id="productPage" aria-hidden="true">
+  <div class="product-page-inner">
+    <div class="product-page-top">
+      <button type="button" class="product-back" onclick="closeProductPage()"><span aria-hidden="true">←</span> Quay lại bộ sưu tập</button>
+      <span class="product-page-brand">Thư pháp Thành An</span>
+    </div>
+    <div class="product-detail-layout">
+      <div class="product-visual">
+        <div class="product-main-media" id="productMainMedia"></div>
+        <div class="product-thumbs" id="productThumbs" aria-label="Ảnh và video của tác phẩm"></div>
+      </div>
+      <div class="product-information">
+        <div class="product-eyebrow">Tác phẩm thư pháp chữ Quốc ngữ</div>
+        <h1 class="product-detail-title" id="productDetailTitle"></h1>
+        <div class="product-detail-meta" id="productDetailMeta"></div>
+        <div class="product-detail-description" id="productDetailDescription"></div>
+        <div class="product-detail-note">Mỗi tác phẩm được giới thiệu cùng hình ảnh tư liệu tương ứng. Bạn có thể xem ảnh ở kích thước lớn và chuyển qua các tư liệu khác ngay tại đây.</div>
+        <div class="product-detail-actions">
+          <button type="button" class="product-detail-action secondary" id="productAddCart"><span class="material-symbols-rounded">add_shopping_cart</span> Thêm vào giỏ</button>
+          <button type="button" class="product-detail-action" id="productBuy"><span class="material-symbols-rounded">shopping_bag</span> Mua tác phẩm</button>
+        </div>
+        <div class="product-detail-admin" id="productDetailAdmin"></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- LIGHTBOX -->
@@ -1549,6 +1601,9 @@ let currentFilter = 'all';
 let currentSearch = '';
 let lightboxIndex = 0;
 let visibleItems = [];
+let activeProductItem = null;
+let activeProductMediaIndex = 0;
+let productPagePreviousScroll = 0;
 
 // ═══════════════════════════════════════
 // CLOCK & CALENDAR
@@ -2288,7 +2343,6 @@ function openProcessMedia(itemId, selectedMedia){
 }
 
 function renderGallery(){
-  renderProcessSection();
   const items = getItems();
   const q = normalizeVi(currentSearch);
   let filtered = items.filter(item=>{
@@ -2364,10 +2418,65 @@ function renderGallery(){
           <button class="admin-card-btn admin-card-delete" onclick="deleteItem('${escHtml(String(item.id))}',event)">🗑 Gỡ</button>
         </div>`:''}
       </div>`;
-    card.addEventListener('click',()=>openLightbox(i));
+    card.addEventListener('click',()=>openProductPage(item.id));
     grid.appendChild(card);
     requestAnimationFrame(()=>setTimeout(()=>card.classList.add('visible'),i*40+50));
   });
+}
+
+
+function openProductPage(itemId){
+  const item=getItems().find(entry=>String(entry.id)===String(itemId));
+  if(!item)return;
+  activeProductItem=item;
+  activeProductMediaIndex=0;
+  productPagePreviousScroll=window.scrollY||window.pageYOffset||0;
+  const page=document.getElementById('productPage');
+  const title=document.getElementById('productDetailTitle');
+  const meta=document.getElementById('productDetailMeta');
+  const desc=document.getElementById('productDetailDescription');
+  const thumbs=document.getElementById('productThumbs');
+  const admin=document.getElementById('productDetailAdmin');
+  title.textContent=item.title||'Tác phẩm thư pháp';
+  const completion=item.time||item.completed_at||'';
+  const created=item.createdAt||item.created_at||'';
+  meta.innerHTML=`${completion?`<span>✦ Hoàn thiện: <strong>${escHtml(completion)}</strong></span>`:''}${created?`<span>▦ Ngày đăng: ${escHtml(created)}</span>`:''}<span>${getMediaList(item).length} tư liệu</span>`;
+  desc.textContent=item.desc||item.description||'Tác phẩm thư pháp chữ Quốc ngữ của Thư pháp Thành An.';
+  const media=getMediaList(item).filter(m=>m.src);
+  thumbs.innerHTML='';
+  media.forEach((m,index)=>{
+    const button=document.createElement('button');button.type='button';button.className='product-thumb'+(index===0?' active':'');button.setAttribute('aria-label',`Xem tư liệu ${index+1}`);
+    const visual=m.type==='video'?document.createElement('video'):document.createElement('img');
+    visual.src=m.src;if(visual.tagName==='VIDEO'){visual.muted=true;visual.playsInline=true;visual.preload='metadata'}else{visual.alt=`${item.title} — ảnh ${index+1}`;visual.loading='lazy'}
+    button.appendChild(visual);button.addEventListener('click',()=>selectProductMedia(index));thumbs.appendChild(button);
+  });
+  const add=document.getElementById('productAddCart');const buy=document.getElementById('productBuy');
+  add.onclick=(event)=>addToTestCart(item.id,event);buy.onclick=(event)=>startTestPurchase(item.id,event);
+  admin.innerHTML=isAdmin?`<button type="button" class="admin-card-btn admin-card-edit">✏️ Sửa tác phẩm</button><button type="button" class="admin-card-btn admin-card-delete">🗑 Gỡ tác phẩm</button>`:'';
+  if(isAdmin){admin.querySelector('.admin-card-edit').onclick=(event)=>{closeProductPage();openEditModal(item.id,event)};admin.querySelector('.admin-card-delete').onclick=(event)=>{closeProductPage();deleteItem(item.id,event)}}
+  selectProductMedia(0);
+  page.classList.add('open');page.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  page.scrollTop=0;
+  history.replaceState(null,'',location.pathname+location.search+'#product-'+encodeURIComponent(String(item.id)));
+}
+function selectProductMedia(index){
+  if(!activeProductItem)return;
+  const media=getMediaList(activeProductItem).filter(m=>m.src);
+  if(!media.length)return;
+  activeProductMediaIndex=Math.max(0,Math.min(index,media.length-1));
+  const m=media[activeProductMediaIndex];const host=document.getElementById('productMainMedia');host.innerHTML='';
+  const visual=m.type==='video'?document.createElement('video'):document.createElement('img');visual.src=m.src;
+  if(m.type==='video'){visual.controls=true;visual.playsInline=true;visual.preload='metadata'}else{visual.alt=activeProductItem.title||'Tác phẩm thư pháp';visual.loading='eager'}
+  host.appendChild(visual);
+  document.querySelectorAll('.product-thumb').forEach((el,i)=>el.classList.toggle('active',i===activeProductMediaIndex));
+}
+function closeProductPage(){
+  const page=document.getElementById('productPage');if(!page)return;
+  page.querySelectorAll('video').forEach(v=>v.pause());page.classList.remove('open');page.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';activeProductItem=null;
+  history.replaceState(null,'',location.pathname+location.search+'#gallerySection');
+  window.scrollTo({top:productPagePreviousScroll,behavior:'instant'});
 }
 
 function escHtml(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
@@ -2558,6 +2667,8 @@ function navLightbox(dir, e){
 }
 
 document.addEventListener('keydown',e=>{
+  const productPage=document.getElementById('productPage');
+  if(e.key==='Escape' && productPage?.classList.contains('open')){closeProductPage();return;}
   const lb=document.getElementById('lightbox');
   if(!lb.classList.contains('open')) return;
   if(e.key==='Escape'){ closeLightbox(); return; }
