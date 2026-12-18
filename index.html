@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Thư Pháp Việt</title>
+<title>Thư pháp Thành An</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,100..1000&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
@@ -13,6 +13,7 @@
    Light mode (mặc định - ban ngày sáng sủa)
    ═══════════════════════════════════════════ */
 :root {
+  color-scheme: light;
   /* Màu nền & bề mặt */
   --bg-page:          #fffbf7;
   --bg-surface:       #ffffff;
@@ -30,12 +31,12 @@
   --text-muted:       #8c8078;
   --text-faint:       #b0a898;
 
-  /* Accent & primary (mùa xuân default) */
-  --color-primary:    #9e1f4d;
+  /* Accent cố định — xanh lam Material You */
+  --color-primary:    #315f9b;
   --color-on-primary: #ffffff;
-  --color-primary-dim:#ffdad6;
-  --color-accent1:    #d94f7a;
-  --color-accent2:    #ffc4d4;
+  --color-primary-dim:#dce8fb;
+  --color-accent1:    #527fbd;
+  --color-accent2:    #e4edfb;
 
   /* Đường viền & shadow */
   --color-outline:    #d4c4b0;
@@ -43,8 +44,8 @@
   --color-shadow-lg:  rgba(140,80,40,.18);
 
   /* Trạng thái tag */
-  --tag-img-bg:       #fff0f4;
-  --tag-img-text:     #c94870;
+  --tag-img-bg:       #fff0f0;
+  --tag-img-text:     #b94d55;
   --tag-vid-bg:       #f0f4ff;
   --tag-vid-text:     #3b68c9;
 
@@ -70,8 +71,8 @@
   --lb-date-color:    #b0a898;
 
   /* Toast */
-  --toast-bg:         #2a2420;
-  --toast-text:       #f5ede4;
+  --toast-bg:         #e7effb;
+  --toast-text:       #24466f;
 
   /* Radius & font */
   --radius-card: 20px;
@@ -79,145 +80,6 @@
   --font-main:    'Google Sans Flex', 'Google Sans', 'Segoe UI', sans-serif;
   --font-display: 'Google Sans Flex', 'Google Sans', 'Segoe UI', sans-serif;
   --transition:   0.35s cubic-bezier(.4,0,.2,1);
-}
-
-/* ═══════════════════════════════════════════
-   DARK MODE — ban đêm, tối sâu & ấm
-   ═══════════════════════════════════════════ */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-
-    /* Nền tối đúng nghĩa */
-    --bg-page:          #0f0d0b;
-    --bg-surface:       #1a1612;
-    --bg-surface-alt:   #242018;
-    --bg-surface-high:  #2e2820;
-    --bg-header:        rgba(15,13,11,.92);
-    --bg-modal:         #1e1a14;
-    --bg-input:         #2a2420;
-    --bg-input-focus:   #332c24;
-    --bg-footer:        #0d0b08;
-
-    /* Chữ sáng trên nền tối */
-    --text-primary:     #ede0d4;
-    --text-secondary:   #c8b8a8;
-    --text-muted:       #9a8878;
-    --text-faint:       #6a5a50;
-
-    /* Đường viền & shadow tối */
-    --color-outline:    #3a3028;
-    --color-shadow:     rgba(0,0,0,.50);
-    --color-shadow-lg:  rgba(0,0,0,.70);
-
-    /* Tags trong tối */
-    --tag-img-bg:       #3a1020;
-    --tag-img-text:     #f4a0b8;
-    --tag-vid-bg:       #101830;
-    --tag-vid-text:     #90b4f0;
-
-    /* Chip */
-    --chip-text:        #c8b8a8;
-
-    /* Clock */
-    --clock-date:       #9a8878;
-
-    /* Upload zone */
-    --upload-zone-bg:   #1e1a14;
-
-    /* Login info */
-    --login-info-bg:    #2a2420;
-    --login-info-text:  #c8b8a8;
-
-    /* Field label */
-    --field-label:      #c8b8a8;
-
-    /* Lightbox */
-    --lb-info-bg:       #1e1a14;
-    --lb-desc-color:    #c8b8a8;
-    --lb-date-color:    #6a5a50;
-
-    /* Toast đảo ngược */
-    --toast-bg:         #ede0d4;
-    --toast-text:       #1a1612;
-  }
-}
-
-/* ═══════════════════════════════════════════
-   SEASONAL — chỉ ghi đè accent & primary,
-   nền/chữ được kế thừa từ light/dark ở trên
-   ═══════════════════════════════════════════ */
-
-/* XUÂN — đào hồng */
-body.season-spring {
-  --color-primary:    #9e1f4d;
-  --color-on-primary: #ffffff;
-  --color-primary-dim:#ffdad6;
-  --color-accent1:    #d94f7a;
-  --color-accent2:    #ffc4d4;
-}
-@media (prefers-color-scheme: dark) {
-  body.season-spring {
-    --color-primary:    #ffadc8;
-    --color-on-primary: #5a0025;
-    --color-primary-dim:#6b1830;
-    --color-accent1:    #f07090;
-    --color-accent2:    #3a1828;
-  }
-}
-
-/* HẠ — xanh ngọc */
-body.season-summer {
-  --color-primary:    #1a6b48;
-  --color-on-primary: #ffffff;
-  --color-primary-dim:#c8f0dc;
-  --color-accent1:    #2e9e6e;
-  --color-accent2:    #a8e6cf;
-}
-@media (prefers-color-scheme: dark) {
-  body.season-summer {
-    --color-primary:    #80e0b0;
-    --color-on-primary: #00341e;
-    --color-primary-dim:#003d26;
-    --color-accent1:    #40c080;
-    --color-accent2:    #0a2018;
-  }
-}
-
-/* THU — hổ phách */
-body.season-autumn {
-  --color-primary:    #8b3a0c;
-  --color-on-primary: #ffffff;
-  --color-primary-dim:#fce0c8;
-  --color-accent1:    #c26a1a;
-  --color-accent2:    #f5c89a;
-}
-@media (prefers-color-scheme: dark) {
-  body.season-autumn {
-    --color-primary:    #f0b060;
-    --color-on-primary: #3a1800;
-    --color-primary-dim:#4a2000;
-    --color-accent1:    #d08030;
-    --color-accent2:    #301808;
-  }
-}
-
-/* ĐÔNG — xanh lam đêm */
-body.season-winter {
-  --color-primary:    #1a2e6b;
-  --color-on-primary: #ffffff;
-  --color-primary-dim:#d8e0f8;
-  --color-accent1:    #2d4b8e;
-  --color-accent2:    #b8c8f0;
-}
-@media (prefers-color-scheme: dark) {
-  body.season-winter {
-    --color-primary:    #90b8f8;
-    --color-on-primary: #001a4a;
-    --color-primary-dim:#001e54;
-    --color-accent1:    #5080d0;
-    --color-accent2:    #101828;
-  }
 }
 
 /* ── DATE INPUT ── */
@@ -360,6 +222,10 @@ body.season-winter {
 /* ── RESET ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}
+}
 body{
   font-family:var(--font-main);
   background:var(--bg-page);
@@ -368,15 +234,9 @@ body{
   overflow-x:hidden;
   transition:background 0.5s ease, color 0.4s ease;
 }
-
-/* ── SEASON DECORATIONS ── */
-.season-deco{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;opacity:.15}
-.season-deco span{position:absolute;font-size:1.6rem;animation:floatDeco 12s linear infinite;opacity:0}
-@keyframes floatDeco{
-  0%{opacity:0;transform:translateY(0) rotate(0deg)}
-  10%{opacity:1} 90%{opacity:1}
-  100%{opacity:0;transform:translateY(-100vh) rotate(360deg)}
-}
+/* Ẩn thanh cuộn trang nhưng vẫn cuộn được */
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 
 /* ── HEADER ── */
 header{
@@ -442,17 +302,14 @@ header{
 /* ── HERO ── */
 .hero{max-width:1400px;margin:0 auto;padding:clamp(20px,4vw,40px) 24px clamp(16px,3vw,28px);display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .hero-text{flex:1;min-width:220px}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--bg-surface-alt);color:var(--color-accent1);padding:5px 14px;border-radius:50px;font-size:.78rem;font-weight:500;margin-bottom:12px}
 .hero-title{font-family:var(--font-display);font-size:clamp(1.6rem,3.5vw,2.8rem);font-weight:700;line-height:1.15;color:var(--color-primary);margin-bottom:10px}
 .hero-sub{color:var(--text-secondary);font-size:.92rem;line-height:1.55;max-width:480px}
 .hero-stats{display:flex;gap:20px;margin-top:16px;flex-wrap:wrap}
 .stat{text-align:center}
 .stat-num{font-size:1.4rem;font-weight:700;color:var(--color-primary);display:block}
 .stat-label{font-size:.72rem;color:var(--text-muted)}
-.hero-art{width:clamp(90px,12vw,150px);height:clamp(90px,12vw,150px);border-radius:20px;background:linear-gradient(135deg,var(--color-primary),var(--color-accent1));display:grid;place-items:center;font-size:clamp(2.8rem,7vw,4.5rem);box-shadow:0 10px 32px var(--color-shadow-lg);animation:heroFloat 4s ease-in-out infinite;flex-shrink:0}
 @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-/* Hide hero-art on small screens to save space */
-@media(max-width:600px){.hero-art{display:none}}
+@media(max-width:600px){}
 
 /* ── FILTER CHIPS ── */
 .filter-bar{max-width:1400px;margin:0 auto;padding:0 24px 24px;display:flex;gap:10px;flex-wrap:wrap}
@@ -494,9 +351,11 @@ header{
 /* ── THỬ NGHIỆM MUA HÀNG ── */
 .test-commerce{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:9px}
 .test-commerce-label{margin-right:auto;font-size:.58rem;font-weight:800;letter-spacing:.04em;color:var(--text-faint)}
-.test-commerce-btn{width:30px;height:30px;min-width:30px;border:1px solid var(--color-outline);border-radius:10px;background:var(--bg-surface-alt);color:var(--color-primary);display:grid;place-items:center;cursor:pointer;font:inherit;transition:background var(--transition),transform var(--transition),border-color var(--transition)}
+.test-commerce-btn{appearance:none;-webkit-appearance:none;color-scheme:light;width:30px;height:30px;min-width:30px;border:1px solid var(--color-outline);border-radius:10px;background-color:var(--bg-surface-alt);color:var(--color-primary);display:grid;place-items:center;cursor:pointer;font:inherit;transition:background var(--transition),transform var(--transition),border-color var(--transition)}
 .test-commerce-btn .material-symbols-rounded{font-size:18px;line-height:1}
-.test-commerce-btn:hover{background:var(--color-primary-dim);border-color:var(--color-primary);transform:translateY(-1px)}
+.test-commerce-btn:hover{background-color:var(--color-primary-dim);border-color:var(--color-primary);transform:translateY(-1px)}
+.test-commerce-btn:active{background-color:#dce8fb;color:#24466f;border-color:#315f9b;transform:scale(.96)}
+.test-commerce-btn:focus-visible{outline:2px solid #315f9b;outline-offset:2px}
 .test-commerce-btn:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
 .lightbox-commerce{display:flex;align-items:center;gap:8px;margin-top:12px}
 .lightbox-commerce .test-commerce-label{margin-right:auto}
@@ -600,8 +459,7 @@ footer{text-align:center;padding:32px 24px;color:var(--text-muted);font-size:.8r
   .header-inner{height:auto;padding:12px 0;gap:10px}
   .clock-widget{display:none}
   .hero{padding:24px 24px 20px}
-  .hero-art{width:110px;height:110px;font-size:3.5rem}
-  .hero-title{font-size:1.8rem}
+.hero-title{font-size:1.8rem}
   .gallery-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
   .admin-fab{width:52px;height:52px;font-size:1.3rem}
 }
@@ -636,8 +494,7 @@ footer{text-align:center;padding:32px 24px;color:var(--text-muted);font-size:.8r
     .search-wrap{max-width:none}
   .search-input{height:44px}
   .hero{padding:26px 18px 22px;gap:18px}
-  .hero-art{width:104px;height:104px;font-size:3.2rem}
-  .hero-title{font-size:clamp(1.8rem,6vw,2.4rem)}
+.hero-title{font-size:clamp(1.8rem,6vw,2.4rem)}
   .gallery-section{padding:0 18px 36px}
   .filter-bar{padding:0 18px 20px}
   .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -659,8 +516,7 @@ footer{text-align:center;padding:32px 24px;color:var(--text-muted);font-size:.8r
     .user-avatar{width:26px;height:26px}
   .hero{padding:22px 14px 18px;gap:12px}
   .hero-text{min-width:0}
-  .hero-art{width:76px;height:76px;border-radius:18px;font-size:2.5rem}
-  .hero-sub{font-size:.88rem}
+.hero-sub{font-size:.88rem}
   .hero-stats{gap:16px;margin-top:18px}
   .stat-num{font-size:1.35rem}
   .gallery-section{padding:0 12px 30px}
@@ -695,8 +551,7 @@ footer{text-align:center;padding:32px 24px;color:var(--text-muted);font-size:.8r
 @media(max-width:360px){
   .logo-sub{display:none}
   .logo-text{font-size:.92rem}
-    .hero-art{display:none}
-  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .card-body{padding:9px}
   .card-media{aspect-ratio:3/4}
   .card-title{font-size:.8rem}
@@ -723,18 +578,7 @@ footer{text-align:center;padding:32px 24px;color:var(--text-muted);font-size:.8r
   --login-info-text:#51483f;
   --page-gutter:clamp(18px,3.4vw,64px);
 }
-@media(prefers-color-scheme:dark){
-  :root{
-    --text-secondary:#d1c3b7;
-    --text-muted:#b8a99b;
-    --text-faint:#a59688;
-    --chip-text:#d1c3b7;
-    --clock-date:#d1c3b7;
-    --lb-date-color:#b8a99b;
-    --field-label:#d1c3b7;
-    --login-info-text:#d1c3b7;
-  }
-}
+
 html{scroll-padding-top:150px}
 body{font-family:var(--font-main);letter-spacing:-.01em}
 /* Hide scrollbar visuals without disabling page scrolling */
@@ -768,7 +612,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .nav-link{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;text-decoration:none;
   color:var(--text-secondary);font-size:.88rem;font-weight:650;transition:background var(--transition),color var(--transition)}
 .nav-link:hover,.nav-link.active{background:var(--bg-surface-alt);color:var(--color-primary)}
-.nav-caption{min-width:245px;text-align:right;color:var(--text-muted);font-size:.78rem;font-weight:550}
 .clock-widget{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
   display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;
@@ -797,14 +640,12 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .hero{width:100%;max-width:none;margin:0;padding:clamp(34px,4.5vw,72px) var(--page-gutter) clamp(30px,3.7vw,56px);gap:42px;
   background:linear-gradient(115deg,var(--bg-surface-alt),var(--bg-page) 68%);border-bottom:0;justify-content:space-between}
 .hero-text{max-width:850px}
-.hero-eyebrow{font-weight:700;color:var(--color-primary);font-size:.84rem;padding:8px 16px}
 .hero-title{font-size:clamp(2.35rem,4.6vw,4.3rem);line-height:1.04;letter-spacing:-.055em;margin-bottom:16px}
 .hero-sub{max-width:670px;font-size:1.08rem;line-height:1.7;color:var(--text-secondary);font-weight:500}
 .hero-stats{gap:clamp(22px,3vw,46px);margin-top:30px}
 .stat{text-align:left;min-width:90px}
 .stat-num{font-size:1.8rem;line-height:1.1}
 .stat-label{font-size:.8rem;font-weight:650;color:var(--text-secondary)}
-.hero-art{width:clamp(120px,13vw,184px);height:clamp(120px,13vw,184px);border-radius:30px;font-size:clamp(3.5rem,6vw,5.6rem);margin-right:clamp(5vw,11vw,190px)}
 .filter-bar{max-width:none;width:100%;padding:24px var(--page-gutter) 22px;gap:10px}
 .chip{min-height:40px;padding:8px 18px;font-size:.88rem;font-weight:650;color:var(--chip-text);background:var(--bg-surface);border-color:var(--color-outline)}
 .chip.active,.chip:hover{font-weight:750}
@@ -866,8 +707,7 @@ footer{padding:34px var(--page-gutter);font-size:.86rem;font-weight:550;color:va
   .hero{padding:30px 18px 28px;gap:18px}
   .hero-title{font-size:clamp(2rem,8vw,3rem)}
   .hero-sub{font-size:.94rem}
-  .hero-art{width:92px;height:92px;border-radius:22px;font-size:2.7rem}
-  .filter-bar{padding:18px 18px 17px}
+.filter-bar{padding:18px 18px 17px}
   .gallery-section{padding:5px 18px 42px}
   .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
   .card-body{padding:12px}
@@ -886,8 +726,7 @@ footer{padding:34px var(--page-gutter);font-size:.86rem;font-weight:550;color:va
   .logo-sub{font-size:.66rem}
   .clock-widget{padding-top:2px}
   .clock-time{font-size:1.05rem}
-  .hero-art{display:none}
-  .gallery-section{padding-left:12px;padding-right:12px}
+.gallery-section{padding-left:12px;padding-right:12px}
   .filter-bar{padding-left:12px;padding-right:12px}
   .card-title{font-size:.83rem}
   .contact-dock{right:10px}
@@ -964,14 +803,9 @@ img,video,canvas,svg{max-width:100%}
     padding:clamp(22px,6vw,34px) clamp(14px,4.5vw,22px) 24px;
   }
   .hero-text{width:100%;max-width:none}
-  .hero-eyebrow{max-width:100%;white-space:normal;flex-wrap:wrap;line-height:1.4;font-size:.78rem;padding:7px 12px}
-  .hero-title{font-size:clamp(2rem,8.6vw,3rem);line-height:1.06;letter-spacing:-.045em}
+.hero-title{font-size:clamp(2rem,8.6vw,3rem);line-height:1.06;letter-spacing:-.045em}
   .hero-sub{max-width:62ch;font-size:clamp(.94rem,3.8vw,1.05rem);line-height:1.58}
-  .hero-art{
-    display:grid;width:clamp(84px,25vw,112px);height:clamp(84px,25vw,112px);
-    margin:2px auto 0;border-radius:22px;font-size:clamp(2.5rem,10vw,3.3rem);
-  }
-  .hero-stats{
+.hero-stats{
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
     gap:10px;margin-top:22px;width:100%;
   }
@@ -1000,8 +834,7 @@ img,video,canvas,svg{max-width:100%}
   .logo-sub{font-size:.61rem}
   .avatar-trigger{width:39px;height:39px}
   .hero{padding-inline:13px}
-  .hero-art{display:grid}
-  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .card-body{padding:8px}
   .card-title{font-size:.76rem}
   .stat-label{font-size:.66rem}
@@ -1018,36 +851,331 @@ img,video,canvas,svg{max-width:100%}
   .clock-widget{min-width:0}
   .clock-date,.clock-lunar{font-size:.66rem}
   .hero{gap:22px}
-  .hero-art{margin-right:clamp(0px,3vw,28px)}
 }
 
 @media (min-width:1200px){
   .hero{display:flex}
 }
 
+/* ═══════════════════════════════════════════
+   GIAI ĐOẠN 3 BỔ SUNG — nav thật, mobile drawer,
+   hero-cta, process/about section
+   ═══════════════════════════════════════════ */
+
+/* nav-link ẩn khi chưa có dữ liệu thật (vd. chưa có media quá trình) */
+.nav-link[hidden],.nav-drawer-link[hidden]{display:none!important}
+
+/* Nav toggle — chỉ hiện trên mobile */
+.nav-toggle{
+  display:none;width:40px;height:40px;border:none;border-radius:12px;
+  background:var(--bg-surface-alt);color:var(--color-primary);cursor:pointer;
+  align-items:center;justify-content:center;flex-shrink:0;
+  transition:background var(--transition);
+}
+.nav-toggle:hover{background:var(--color-primary-dim)}
+.nav-toggle .material-symbols-rounded{font-size:22px}
+
+/* Mobile nav drawer */
+.nav-drawer-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);
+  z-index:400;opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+.nav-drawer-backdrop.open{opacity:1;pointer-events:all}
+.nav-drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(84vw,320px);z-index:401;
+  background:var(--bg-modal);box-shadow:-8px 0 32px var(--color-shadow-lg);
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;padding:18px 0;
+  padding-top:max(18px,env(safe-area-inset-top));
+  padding-bottom:max(18px,env(safe-area-inset-bottom));
+}
+.nav-drawer.open{transform:translateX(0)}
+.nav-drawer-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px 14px;margin-bottom:8px;border-bottom:1px solid var(--color-outline);
+  font-weight:700;color:var(--color-primary);font-size:1.05rem;
+}
+.nav-drawer-close{
+  width:36px;height:36px;border:none;border-radius:50%;background:var(--bg-surface-alt);
+  color:var(--text-primary);display:grid;place-items:center;cursor:pointer;
+}
+.nav-drawer-link{
+  display:block;padding:14px 20px;color:var(--text-primary);text-decoration:none;
+  font-size:.96rem;font-weight:500;border-bottom:1px solid var(--bg-surface-alt);
+  min-height:48px;display:flex;align-items:center;
+  transition:background var(--transition),color var(--transition);
+}
+.nav-drawer-link:hover,.nav-drawer-link:active{background:var(--bg-surface-alt);color:var(--color-primary)}
+
+@media(max-width:900px){
+  .primary-nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .nav-links{display:none}
+.nav-toggle{display:flex}
+}
+@media(min-width:901px){
+  .nav-drawer,.nav-drawer-backdrop,.nav-toggle{display:none!important}
+}
+
+/* Hero CTA */
+.hero-cta{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.hero-cta .btn{text-decoration:none}
+.hero-cta a[hidden]{display:none}
+
+/* ── PROCESS SECTION (G.3) ── */
+.process-section{max-width:1400px;margin:0 auto;padding:8px var(--page-gutter,24px) clamp(40px,5vw,64px)}
+.process-section[hidden]{display:none}
+.process-sub{color:var(--text-secondary);font-size:.92rem;margin:-10px 0 20px;max-width:640px}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.process-card{
+  position:relative;border-radius:16px;overflow:hidden;cursor:pointer;
+  aspect-ratio:1/1;background:var(--bg-surface-alt);border:1px solid var(--color-outline);
+  transition:transform var(--transition),box-shadow var(--transition);
+}
+.process-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px var(--color-shadow-lg)}
+.process-card img,.process-card video{width:100%;height:100%;object-fit:cover;display:block}
+.process-card-label{
+  position:absolute;bottom:0;left:0;right:0;padding:8px 10px 7px;
+  background:linear-gradient(to top,rgba(0,0,0,.65),transparent);
+  color:#fff;font-size:.74rem;font-weight:600;
+}
+@media(hover:none){.process-card:hover{transform:none}}
+
+/* ── ABOUT SECTION (G.4) ── */
+.about-section{background:var(--bg-surface-alt);border-top:1px solid var(--color-outline);border-bottom:1px solid var(--color-outline)}
+.about-inner{max-width:900px;margin:0 auto;padding:clamp(36px,5vw,60px) var(--page-gutter,24px)}
+.about-text{color:var(--text-secondary);font-size:.98rem;line-height:1.75;margin-top:14px}
+.about-text:first-of-type{margin-top:18px}
+
+@media(max-width:700px){
+  .process-section{padding:6px 18px 40px}
+  .process-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .about-inner{padding:30px 18px}
+  .about-text{font-size:.92rem;line-height:1.65}
+}
+
+
+/* FINAL REFINEMENT — fixed light appearance, no seasonal or system theme */
+:root{color-scheme:light;--color-primary:#315f9b;--color-on-primary:#fff;--color-primary-dim:#dce8fb;--color-accent1:#527fbd;--color-accent2:#e4edfb}
+html{color-scheme:light}
+body{color-scheme:light;background:var(--bg-page);color:var(--text-primary)}
+.site-header{background:rgba(255,251,247,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.hero{justify-content:flex-start;min-height:0;padding-top:clamp(34px,4.5vw,64px);padding-bottom:clamp(30px,4vw,52px)}
+.hero-text{width:100%;max-width:900px}
+.hero-title{color:var(--color-primary)}
+.process-card{width:100%;padding:0;border:1px solid var(--color-outline);font:inherit;text-align:left;color:var(--text-primary);background:var(--bg-surface-alt)}
+.process-card:focus-visible{outline:3px solid var(--color-primary);outline-offset:3px}
+body.nav-open{overflow:hidden;touch-action:none}
+@media(max-width:900px){
+  .primary-nav{min-height:58px}
+  .clock-widget{min-width:0}
+}
+@media(max-width:700px){
+  .hero{padding-top:28px;padding-bottom:30px}
+  .hero-text{max-width:none}
+  .hero-title{font-size:clamp(2.1rem,8vw,3.25rem)}
+  .hero-stats{max-width:480px}
+  .process-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+
+/* =========================================================
+   FINAL RESPONSIVE POLISH — Thành An (light-only)
+   The clock now lives in the hero; the mobile drawer is outside the sticky header.
+   ========================================================= */
+:root,html,body{color-scheme:light!important}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{background:#fffbf7!important;color:#1c1b1f!important}
+button,input,select,textarea{color-scheme:light}
+
+/* Header and navigation */
+.site-header{padding-inline:var(--page-gutter,clamp(12px,3.4vw,48px));}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,28px);width:100%;max-width:none;height:auto;min-height:78px;flex-wrap:nowrap}
+.logo{flex:0 1 auto;min-width:0;max-width:48%}
+.logo-copy{min-width:0}
+.logo-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:1 1 420px;min-width:0}
+.header-actions .search-wrap{width:min(100%,440px);max-width:440px;min-width:0}
+.account-wrap{flex:0 0 auto}
+.primary-nav{display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:56px;width:100%;border-top:1px solid color-mix(in srgb,var(--color-outline) 65%,transparent)}
+.nav-links{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+.nav-toggle{margin-left:auto}
+
+/* Desktop hero: clock occupies the intentionally empty right-hand area. */
+.hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(220px,300px);align-items:center;justify-content:initial;gap:clamp(24px,5vw,76px);width:100%;max-width:none;min-height:300px;padding:clamp(34px,4vw,58px) var(--page-gutter) clamp(32px,4vw,54px)}
+.hero-text{width:100%;max-width:820px;min-width:0}
+.hero-title{overflow-wrap:normal}
+.hero-clock-panel{justify-self:end;width:100%;max-width:300px;min-height:160px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:1px solid var(--color-outline);border-radius:22px;background:rgba(255,255,255,.76);box-shadow:0 8px 28px rgba(49,95,155,.09)}
+.hero-clock-caption{font-size:.68rem;font-weight:800;letter-spacing:.12em;color:var(--text-muted);text-align:center}
+.hero-clock-panel .clock-widget{position:static!important;inset:auto!important;left:auto!important;top:auto!important;transform:none!important;display:flex!important;flex:initial!important;order:initial!important;grid-column:auto!important;grid-row:auto!important;align-items:center;justify-content:center;flex-direction:column;gap:0;width:100%;min-width:0;max-width:none;padding:0;text-align:center;line-height:1.25;pointer-events:none}
+.hero-clock-panel .clock-time{font-size:clamp(1.45rem,2.3vw,1.9rem);font-weight:750;letter-spacing:.025em;color:var(--color-primary)}
+.hero-clock-panel .clock-date{font-size:.76rem;color:var(--text-secondary);font-weight:600;margin-top:5px}
+.hero-clock-panel .clock-lunar{font-size:.73rem;color:var(--color-primary);font-weight:700;margin-top:4px}
+
+/* Keep the drawer above browser content and usable on narrow screens. */
+.nav-drawer{position:fixed;inset:0 0 0 auto;width:min(88vw,340px);max-width:100vw;height:100dvh;max-height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;z-index:1002;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom));background:#fffdf9}
+.nav-drawer-backdrop{position:fixed;inset:0;z-index:1001}
+.nav-drawer-link{min-height:52px;padding:14px 20px;color:#26384f}
+.nav-drawer-link:focus-visible,.nav-drawer-close:focus-visible,.nav-toggle:focus-visible{outline:2px solid #315f9b;outline-offset:2px}
+body.nav-open{overflow:hidden;touch-action:none}
+
+/* Commerce buttons and feedback must never inherit a dark browser control style. */
+.test-commerce,.lightbox-commerce{color-scheme:light}
+.test-commerce-btn{appearance:none!important;-webkit-appearance:none!important;color-scheme:light!important;background:#f4f0e8!important;color:#315f9b!important;border:1px solid #d4c4b0!important;box-shadow:none!important}
+.test-commerce-btn:hover{background:#e4edfb!important;color:#24466f!important;border-color:#315f9b!important}
+.test-commerce-btn:active{background:#d5e4fa!important;color:#24466f!important;filter:none!important}
+.toast{background:#e7effb!important;color:#24466f!important;border:1px solid #c8d8ef;box-shadow:0 8px 24px rgba(49,95,155,.16)}
+
+/* Tablet */
+@media(max-width:900px){
+  .site-header{padding-inline:clamp(14px,3vw,24px)}
+  .header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:10px 12px;min-height:0;padding:12px 0}
+  .header-inner>.logo{grid-column:1;grid-row:1;max-width:100%;min-width:0}
+  .header-inner>.header-actions{grid-column:2;grid-row:1;min-width:0;flex:initial;gap:8px}
+  .header-actions .search-wrap{width:min(34vw,260px);max-width:260px}
+  .primary-nav{min-height:52px;justify-content:flex-end}
+  .primary-nav>.nav-links{display:none}
+  .primary-nav>.nav-toggle{display:flex}
+  .hero{grid-template-columns:minmax(0,1fr) minmax(190px,250px);min-height:260px;gap:24px}
+  .hero-clock-panel{max-width:250px;min-height:145px;padding:18px 14px}
+}
+
+/* Phones */
+@media(max-width:700px){
+  html{scroll-padding-top:120px}
+  .site-header{padding-inline:clamp(12px,4vw,18px)}
+  .header-inner{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:10px;row-gap:10px;padding:11px 0}
+  .header-inner>.logo{grid-column:1;grid-row:1;width:100%;max-width:100%;gap:9px}
+  .logo-icon{flex:0 0 40px;width:40px;height:40px}
+  .logo-text{font-size:clamp(1rem,4.6vw,1.2rem);white-space:nowrap}
+  .logo-sub{font-size:.68rem}
+  .header-inner>.header-actions{grid-column:1/-1;grid-row:2;display:flex!important;width:100%;min-width:0;gap:9px}
+  .header-actions .search-wrap{width:auto;max-width:none;flex:1 1 auto;min-width:0}
+  .search-input{width:100%;height:44px;padding-inline:14px 40px;font-size:16px!important}
+  .avatar-trigger{width:42px;height:42px;border-radius:13px}
+  .primary-nav{min-height:48px;padding:5px 0;justify-content:flex-end}
+  .nav-toggle{width:42px;height:40px;margin-left:auto}
+  .hero{grid-template-columns:minmax(0,1fr);gap:18px;min-height:0;padding:clamp(24px,6vw,34px) clamp(14px,4.5vw,22px) 26px}
+  .hero-text{width:100%;max-width:none}
+  .hero-title{font-size:clamp(2rem,8vw,2.9rem);line-height:1.08;letter-spacing:-.045em}
+  .hero-sub{font-size:.96rem;line-height:1.58;max-width:62ch}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px;width:100%;max-width:none}
+  .hero-stats .stat{min-width:0;text-align:center;align-items:center}
+  .stat-num{font-size:clamp(1.45rem,6vw,1.8rem)}
+  .stat-label{font-size:clamp(.68rem,2.8vw,.8rem);white-space:nowrap}
+  .hero-clock-panel{justify-self:stretch;width:100%;max-width:none;min-height:0;padding:14px 12px;border-radius:16px;gap:5px}
+  .hero-clock-caption{font-size:.62rem}
+  .hero-clock-panel .clock-time{font-size:1.35rem}
+  .hero-clock-panel .clock-date,.hero-clock-panel .clock-lunar{font-size:.7rem;line-height:1.35}
+  .gallery-section{width:100%;padding:8px clamp(12px,3.6vw,18px) 38px}
+  .section-title{font-size:clamp(1.18rem,4.8vw,1.45rem);margin-bottom:16px;gap:8px}
+  .gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2.6vw,14px)}
+  .card{width:100%;min-width:0;border-radius:14px}
+  .card-media{width:100%;aspect-ratio:4/4.8}
+  .card-body{min-width:0;padding:10px}
+  .card-title{font-size:clamp(.78rem,3.2vw,.9rem);overflow-wrap:anywhere}
+  .card-desc{font-size:clamp(.7rem,2.8vw,.78rem);overflow-wrap:anywhere}
+  .card-meta{flex-direction:column;align-items:flex-start;gap:6px}
+  .test-commerce{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .test-commerce-label{font-size:.56rem}
+  .test-commerce-btn{width:34px;height:34px;min-width:34px;border-radius:10px}
+  .setup-notice{width:calc(100% - 24px);margin:10px 12px 0;padding:10px 12px;font-size:.76rem;line-height:1.5;overflow-wrap:anywhere}
+  .contact-dock{right:max(10px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));gap:7px}
+  .contact-tile{width:38px;height:38px}
+  .admin-fab{right:12px;bottom:calc(12px + 2 * 38px + 7px + 10px + env(safe-area-inset-bottom));width:48px;height:48px}
+  .nav-drawer{width:min(88vw,320px)}
+  .lightbox-content{width:min(96vw,720px);max-width:96vw;max-height:94dvh}
+  .lightbox-info{max-height:min(40dvh,280px);padding:14px 16px}
+  .lightbox-commerce{gap:8px;flex-wrap:wrap}
+  .lightbox-commerce .test-commerce-btn{width:38px;height:38px}
+}
+
+@media(max-width:390px){
+  .header-inner{column-gap:8px}
+  .logo-icon{flex-basis:36px;width:36px;height:36px}
+  .logo-text{font-size:1rem}
+  .logo-sub{font-size:.63rem}
+  .avatar-trigger{width:40px;height:40px}
+  .hero{padding-inline:13px}
+  .hero-stats{gap:5px}
+  .stat-label{font-size:.66rem}
+  .card-body{padding:8px}
+  .card-title{font-size:.77rem}
+  .card-desc{font-size:.69rem}
+  .card-meta{padding-top:8px}
+  .card-meta .card-type{align-self:flex-start}
+}
+
+@media(max-width:340px){
+  .logo-sub{display:none}
+  .gallery-grid{grid-template-columns:minmax(0,1fr)}
+  .card-media{aspect-ratio:4/4.2}
+  .card-title{font-size:.9rem}
+  .card-desc{font-size:.78rem}
+}
+
+@media(hover:none){
+  .card:hover,.process-card:hover{transform:none}
+  .card:hover .card-media img,.card:hover .card-media video{transform:none}
+}
+
+
+
+/* CLOCK EMPHASIS — enlarged hero clock; public counters removed. */
+.hero{
+  grid-template-columns:minmax(0,1fr) minmax(320px,min(38vw,480px)) !important;
+  min-height:330px !important;
+  gap:clamp(28px,5vw,80px) !important;
+}
+.hero-clock-panel{
+  width:100% !important;
+  max-width:480px !important;
+  min-height:230px !important;
+  padding:30px 28px !important;
+  gap:16px !important;
+  border-radius:26px !important;
+  background:rgba(255,255,255,.9) !important;
+  box-shadow:0 12px 34px rgba(49,95,155,.13) !important;
+}
+.hero-clock-caption{font-size:.82rem !important;letter-spacing:.15em !important}
+.hero-clock-panel .clock-time{font-size:clamp(2.15rem,3.4vw,2.85rem) !important;font-weight:800 !important;letter-spacing:.035em !important}
+.hero-clock-panel .clock-date{font-size:clamp(.88rem,1.1vw,1rem) !important;margin-top:9px !important}
+.hero-clock-panel .clock-lunar{font-size:clamp(.84rem,1.05vw,.96rem) !important;margin-top:7px !important}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(260px,340px) !important;min-height:290px !important;gap:24px !important}
+  .hero-clock-panel{max-width:340px !important;min-height:200px !important;padding:24px 20px !important}
+  .hero-clock-panel .clock-time{font-size:2.25rem !important}
+  .hero-clock-panel .clock-date{font-size:.86rem !important}
+  .hero-clock-panel .clock-lunar{font-size:.82rem !important}
+}
+@media(max-width:700px){
+  .hero{grid-template-columns:minmax(0,1fr) !important;min-height:0 !important;gap:22px !important}
+  .hero-clock-panel{justify-self:stretch !important;width:100% !important;max-width:none !important;min-height:176px !important;padding:22px 16px !important;gap:10px !important}
+  .hero-clock-caption{font-size:.72rem !important}
+  .hero-clock-panel .clock-time{font-size:clamp(1.9rem,8vw,2.35rem) !important}
+  .hero-clock-panel .clock-date{font-size:.84rem !important}
+  .hero-clock-panel .clock-lunar{font-size:.8rem !important}
+}
+@media(max-width:390px){
+  .hero-clock-panel{min-height:160px !important;padding:18px 12px !important}
+  .hero-clock-panel .clock-time{font-size:1.85rem !important}
+  .hero-clock-panel .clock-date,.hero-clock-panel .clock-lunar{font-size:.74rem !important}
+}
+
 </style>
 </head>
-<body class="season-spring">
+<body>
 
-<!-- Season decorations -->
-<div class="season-deco" id="seasonDeco"></div>
-
-<!-- HEADER -->
 <header class="site-header">
   <div class="header-inner">
-    <a class="logo" aria-label="Thư Pháp Việt – Trang chủ">
+    <a class="logo" aria-label="Thư Pháp Thành An – Trang chủ" href="#heroSection">
       <div class="logo-icon" aria-hidden="true">書</div>
       <div class="logo-copy">
-        <span class="logo-text">Thư Pháp Việt</span>
+        <span class="logo-text">Thư Pháp Thành An</span>
         <span class="logo-sub">Nghệ thuật chữ Quốc ngữ</span>
       </div>
     </a>
-
-    <div class="clock-widget" aria-label="Thời gian và lịch Việt Nam">
-      <span class="clock-time" id="clockTime">00:00:00</span>
-      <span class="clock-date" id="clockDate"></span>
-      <span class="clock-lunar" id="clockLunar"></span>
-    </div>
 
     <div class="header-actions">
       <div class="search-wrap">
@@ -1070,34 +1198,55 @@ img,video,canvas,svg{max-width:100%}
     </div>
   </div>
 
+  <!-- THANH ĐIỀU HƯỚNG CHÍNH -->
+  <nav class="primary-nav" aria-label="Điều hướng chính">
+    <div class="nav-links">
+      <a class="nav-link active" href="#heroSection">Trang chủ</a>
+      <a class="nav-link" href="#gallerySection">Bộ sưu tập</a>
+      <a class="nav-link" id="navProcessLink" href="#processSection" hidden>Video &amp; quá trình</a>
+    </div>
+
+
+
+    <!-- Mobile nav toggle -->
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="navLinksMobile">
+      <span class="material-symbols-rounded" aria-hidden="true">menu</span>
+    </button>
+  </nav>
+
 </header>
+
+<!-- Mobile navigation drawer is outside the sticky header to avoid mobile clipping. -->
+<div class="nav-drawer-backdrop" id="navDrawerBackdrop"></div>
+<div class="nav-drawer" id="navLinksMobile" role="dialog" aria-label="Menu điều hướng" aria-hidden="true">
+  <div class="nav-drawer-head">
+    <span>Điều hướng</span>
+    <button class="nav-drawer-close" id="navDrawerClose" type="button" aria-label="Đóng menu"><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
+  </div>
+  <a class="nav-drawer-link" href="#heroSection">Trang chủ</a>
+  <a class="nav-drawer-link" href="#gallerySection">Bộ sưu tập</a>
+  <a class="nav-drawer-link" id="navProcessLinkMobile" href="#processSection" hidden>Video &amp; quá trình</a>
+</div>
 <div class="setup-notice" id="backendNotice" hidden role="status"></div>
 
-<!-- HERO -->
+<!-- BANNER CHỦ ĐẠO -->
 <section class="hero" id="heroSection">
   <div class="hero-text">
-    <div class="hero-eyebrow"><span id="seasonEmoji">🌸</span> <span id="seasonName">Mùa Xuân</span> • Nghệ thuật thư pháp Việt</div>
-    <h1 class="hero-title">Thư pháp<br>Chữ Quốc ngữ</h1>
+<h1 class="hero-title">Thư pháp<br>Thành An</h1>
     <p class="hero-sub">Nơi lưu giữ và chia sẻ những tác phẩm thư pháp đẹp nhất bằng chữ Việt — từ nét bút đến tâm hồn.</p>
-    <div class="hero-stats">
-      <div class="stat"><span class="stat-num" id="statTotal">0</span><span class="stat-label">Tác phẩm</span></div>
-      <div class="stat"><span class="stat-num" id="statImg">0</span><span class="stat-label">Hình ảnh</span></div>
-      <div class="stat"><span class="stat-num" id="statVid">0</span><span class="stat-label">Video</span></div>
-    </div>
+
   </div>
-  <div class="hero-art" id="heroArt">🖊️</div>
+  <aside class="hero-clock-panel" aria-label="Thời gian và lịch Việt Nam">
+    <div class="hero-clock-caption">THỜI GIAN HIỆN TẠI</div>
+    <div class="clock-widget">
+      <span class="clock-time" id="clockTime">00:00:00</span>
+      <span class="clock-date" id="clockDate"></span>
+      <span class="clock-lunar" id="clockLunar"></span>
+    </div>
+  </aside>
 </section>
 
-<!-- Season auto-synced, no manual selector -->
-
-<!-- FILTER CHIPS -->
-<div class="filter-bar" id="filterBar">
-  <button class="chip active" onclick="filterType('all',this)">🗂 Tất cả</button>
-  <button class="chip" onclick="filterType('image',this)">🖼 Ảnh</button>
-  <button class="chip" onclick="filterType('video',this)">🎬 Video</button>
-</div>
-
-<!-- GALLERY -->
+<!-- GALLERY (G.2 — Bộ sưu tập tác phẩm) -->
 <main class="gallery-section" id="gallerySection">
   <h2 class="section-title">Bộ sưu tập tác phẩm</h2>
   <div class="gallery-grid" id="galleryGrid"></div>
@@ -1106,6 +1255,13 @@ img,video,canvas,svg{max-width:100%}
     <p>Chưa có tác phẩm nào. Admin hãy tải ảnh lên!</p>
   </div>
 </main>
+
+<!-- G.3 — QUÁ TRÌNH SÁNG TÁC: chỉ hiện khi có media role='process' thật -->
+<section class="process-section" id="processSection" hidden>
+  <h2 class="section-title">Quá trình sáng tác</h2>
+  <p class="process-sub">Những khoảnh khắc phía sau mỗi tác phẩm — từ nét bút đầu tiên đến khi hoàn thiện.</p>
+  <div class="process-grid" id="processGrid"></div>
+</section>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
@@ -1213,7 +1369,7 @@ img,video,canvas,svg{max-width:100%}
 <div class="toast" id="toast"></div>
 
 <footer id="siteFooter">
-  <p>© 2025 Thư Pháp Việt · Lưu giữ và tôn vinh nghệ thuật thư pháp chữ Quốc ngữ</p>
+  <p>© <span id="copyrightYear">2026</span> Thư pháp Thành An · Lưu giữ và tôn vinh nghệ thuật thư pháp chữ Quốc ngữ</p>
   <p style="margin-top:4px">Mọi tác phẩm đều được bảo vệ bản quyền của tác giả</p>
 </footer>
 
@@ -1523,67 +1679,6 @@ function getLeapMonthOffset(a11,timeZone){
 }
 
 // ═══════════════════════════════════════
-// SEASONS
-// ═══════════════════════════════════════
-const SEASONS = {
-  spring:{name:'Mùa Xuân',emoji:'🌸',art:'✍️',decos:['🌸','🌺','🏮','🧧','🍡','🎋'],cls:'season-spring'},
-  summer:{name:'Mùa Hạ',emoji:'☀️',art:'🖊️',decos:['🌊','🌻','🍉','⛅','🌴','🦋'],cls:'season-summer'},
-  autumn:{name:'Mùa Thu',emoji:'🍂',art:'📜',decos:['🍂','🍁','🌾','🎑','🏔️','🌙'],cls:'season-autumn'},
-  winter:{name:'Mùa Đông',emoji:'❄️',art:'🕯️',decos:['❄️','⛄','🧣','☃️','🌨','🎄'],cls:'season-winter'}
-};
-
-// Detect season from Vietnam time (UTC+7)
-function detectSeasonVN(){
-  const now = new Date();
-  const vnOffset = 7 * 60; // UTC+7 in minutes
-  const utc = now.getTime() + now.getTimezoneOffset() * 60000;
-  const vnDate = new Date(utc + vnOffset * 60000);
-  const m = vnDate.getMonth() + 1; // 1–12
-  if(m >= 2 && m <= 4) return 'spring';
-  if(m >= 5 && m <= 7) return 'summer';
-  if(m >= 8 && m <= 10) return 'autumn';
-  return 'winter'; // 11, 12, 1
-}
-
-function setSeason(s){
-  const body = document.body;
-  // Remove all season classes
-  Object.values(SEASONS).forEach(v => body.classList.remove(v.cls));
-  body.classList.add(SEASONS[s].cls);
-  document.getElementById('seasonEmoji').textContent = SEASONS[s].emoji;
-  document.getElementById('seasonName').textContent = SEASONS[s].name;
-  document.getElementById('heroArt').textContent = SEASONS[s].art;
-  spawnDecos(SEASONS[s].decos);
-}
-
-function spawnDecos(emojis){
-  const zone = document.getElementById('seasonDeco');
-  zone.innerHTML='';
-  for(let i=0;i<16;i++){
-    const span=document.createElement('span');
-    span.textContent=emojis[Math.floor(Math.random()*emojis.length)];
-    span.style.left=Math.random()*100+'%';
-    span.style.top=Math.random()*120+'%';
-    span.style.animationDelay=(Math.random()*10)+'s';
-    span.style.animationDuration=(8+Math.random()*8)+'s';
-    span.style.fontSize=(0.9+Math.random()*1.2)+'rem';
-    zone.appendChild(span);
-  }
-}
-
-// Init season — auto from Vietnam time, re-check every hour
-(function initSeason(){
-  setSeason(detectSeasonVN());
-  // Re-check on the next full hour boundary
-  const now = new Date();
-  const msToNextHour = (60 - now.getMinutes()) * 60000 - now.getSeconds() * 1000;
-  setTimeout(function tick(){
-    setSeason(detectSeasonVN());
-    setInterval(()=>setSeason(detectSeasonVN()), 3600000);
-  }, msToNextHour);
-})();
-
-// ═══════════════════════════════════════
 // SEARCH (normalize diacritics)
 // ═══════════════════════════════════════
 function normalizeVi(str){
@@ -1627,11 +1722,69 @@ document.getElementById('searchInput').addEventListener('focus', function(){
 // FILTER
 // ═══════════════════════════════════════
 function filterType(type, btn){
-  currentFilter = type;
-  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
-  btn.classList.add('active');
+  const allowed = ['all','image','video','process'];
+  currentFilter = allowed.includes(type) ? type : 'all';
+  const selected = btn || document.querySelector(`.chip[data-filter="${currentFilter}"]`);
+  document.querySelectorAll('#filterBar .chip').forEach(chip=>{
+    chip.classList.toggle('active', chip === selected);
+  });
   renderGallery();
 }
+
+// Mobile navigation drawer — accessible by touch, mouse and keyboard.
+(function initMobileNavigation(){
+  const toggle = document.getElementById('navToggle');
+  const drawer = document.getElementById('navLinksMobile');
+  const backdrop = document.getElementById('navDrawerBackdrop');
+  const closeButton = document.getElementById('navDrawerClose');
+  if(!toggle || !drawer || !backdrop || !closeButton) return;
+
+  function closeDrawer(restoreFocus=false){
+    drawer.classList.remove('open');
+    backdrop.classList.remove('open');
+    document.body.classList.remove('nav-open');
+    drawer.setAttribute('aria-hidden','true');
+    toggle.setAttribute('aria-expanded','false');
+    if(restoreFocus) toggle.focus();
+  }
+  function openDrawer(){
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
+    document.body.classList.add('nav-open');
+    drawer.setAttribute('aria-hidden','false');
+    toggle.setAttribute('aria-expanded','true');
+    closeButton.focus();
+  }
+
+  toggle.addEventListener('click',()=>{
+    if(drawer.classList.contains('open')) closeDrawer();
+    else openDrawer();
+  });
+  closeButton.addEventListener('click',()=>closeDrawer(true));
+  backdrop.addEventListener('click',()=>closeDrawer(true));
+  drawer.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>closeDrawer()));
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && drawer.classList.contains('open')) closeDrawer(true);
+  });
+})();
+
+// Navigation links that represent a media category must activate the same filter as the chips.
+document.querySelectorAll('[data-filter-link]').forEach(link=>{
+  link.addEventListener('click',event=>{
+    event.preventDefault();
+    const type=link.dataset.filterLink;
+    filterType(type);
+    const desktopFilterLink=document.querySelector(`.nav-links .nav-link[data-filter-link="${type}"]`);
+    document.querySelectorAll('.nav-links .nav-link').forEach(nav=>nav.classList.toggle('active',nav===desktopFilterLink));
+    document.getElementById('gallerySection').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+document.querySelectorAll('.nav-links .nav-link:not([data-filter-link])').forEach(link=>{
+  link.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-links .nav-link').forEach(nav=>nav.classList.toggle('active',nav===link));
+  });
+});
 
 // ═══════════════════════════════════════
 // AUTH — Supabase Auth + server-verified admin membership
@@ -2063,7 +2216,79 @@ function startTestPurchase(id,e){
   showToast(`🧪 “${item.title}” — chức năng mua hàng đang ở chế độ thử nghiệm, chưa phát sinh đơn hàng.`);
 }
 
+function renderProcessSection(){
+  const section=document.getElementById('processSection');
+  const grid=document.getElementById('processGrid');
+  if(!section || !grid) return;
+
+  const entries=[];
+  getItems().forEach(item=>{
+    getMediaList(item).forEach((media,index)=>{
+      if(media.role==='process' && media.src){ entries.push({item,media,index}); }
+    });
+  });
+
+  const available=entries.length>0;
+  section.hidden=!available;
+  ['navProcessLink','navProcessLinkMobile'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.hidden=!available;
+  });
+  grid.innerHTML='';
+  if(!available) return;
+
+  entries.forEach(({item,media,index})=>{
+    const card=document.createElement('button');
+    card.type='button';
+    card.className='process-card';
+    card.setAttribute('aria-label',`Xem ${media.type==='video'?'video':'hình ảnh'} quá trình: ${item.title}`);
+
+    let visual;
+    if(media.type==='video'){
+      visual=document.createElement('video');
+      visual.src=media.src;
+      visual.muted=true;
+      visual.playsInline=true;
+      visual.preload='metadata';
+      visual.setAttribute('aria-hidden','true');
+    }else{
+      visual=document.createElement('img');
+      visual.src=media.src;
+      visual.alt=`Quá trình sáng tác — ${item.title}`;
+      visual.loading='lazy';
+    }
+    const label=document.createElement('span');
+    label.className='process-card-label';
+    label.textContent=`${item.title} · ${media.type==='video'?'Video quá trình':'Ảnh quá trình'}`;
+    card.append(visual,label);
+    card.addEventListener('click',()=>openProcessMedia(item.id,media));
+    grid.appendChild(card);
+  });
+}
+
+function openProcessMedia(itemId, selectedMedia){
+  // Ensure the selected work is present in the gallery/lightbox navigation list.
+  currentFilter='all';
+  currentSearch='';
+  const search=document.getElementById('searchInput');
+  if(search) search.value='';
+  const allChip=document.querySelector('.chip[data-filter="all"]');
+  document.querySelectorAll('#filterBar .chip').forEach(chip=>chip.classList.toggle('active',chip===allChip));
+  renderGallery();
+
+  const index=visibleItems.findIndex(item=>String(item.id)===String(itemId));
+  if(index<0) return;
+  openLightbox(index);
+  const mediaList=getMediaList(visibleItems[index]);
+  const mediaIndex=mediaList.findIndex(media=>
+    (selectedMedia.path && media.path===selectedMedia.path) ||
+    (selectedMedia.src && media.src===selectedMedia.src)
+  );
+  if(mediaIndex>=0) goToMedia(mediaIndex);
+}
+
 function renderGallery(){
+  renderProcessSection();
   const items = getItems();
   const q = normalizeVi(currentSearch);
   let filtered = items.filter(item=>{
@@ -2072,6 +2297,7 @@ function renderGallery(){
       const ml = getMediaList(item);
       if(currentFilter==='image' && !ml.some(m=>m.type==='image')) return false;
       if(currentFilter==='video' && !ml.some(m=>m.type==='video')) return false;
+      if(currentFilter==='process' && !ml.some(m=>m.role==='process')) return false;
     }
     if(!q) return true;
     return matchesArtworkSearch(item, q);
@@ -2407,19 +2633,8 @@ document.addEventListener('keydown',e=>{
 // STATS
 // ═══════════════════════════════════════
 function updateStats(){
-  const items=getItems();
-  const imgs=items.reduce((sum,item)=>sum+getMediaList(item).filter(m=>m.type==='image').length,0);
-  const vids=items.reduce((sum,item)=>sum+getMediaList(item).filter(m=>m.type==='video').length,0);
-  animateNum('statTotal',items.length);
-  animateNum('statImg',imgs);
-  animateNum('statVid',vids);
-}
-function animateNum(id,target){
-  const el=document.getElementById(id);
-  let cur=parseInt(el.textContent)||0;
-  if(cur===target)return;
-  const step=Math.sign(target-cur);
-  const timer=setInterval(()=>{cur+=step;el.textContent=cur;if(cur===target)clearInterval(timer)},30);
+  // Các bộ đếm trên banner đã được chủ website yêu cầu loại bỏ.
+  // Giữ hook này để không phải thay đổi các luồng thêm/sửa/xóa hiện có.
 }
 
 // ═══════════════════════════════════════
@@ -2487,20 +2702,21 @@ function makeSVG(char, color){
 // AUTHOR CONTACT SHORTCUTS
 // ═══════════════════════════════════════
 function initAuthorContact(){
-  const facebook=document.getElementById('contactFacebook');
-  const gmail=document.getElementById('contactGmail');
-  facebook.addEventListener('click',event=>{
+  // Dùng chung AUTHOR_CONTACT cho các nút liên hệ nổi ở góc trang
+  const openFacebook=event=>{
     event.preventDefault();
     const url=AUTHOR_CONTACT.facebookUrl.trim();
     if(!url){showToast('Hãy điền liên kết Facebook của tác giả trong AUTHOR_CONTACT.');return;}
     window.open(url,'_blank','noopener,noreferrer');
-  });
-  gmail.addEventListener('click',event=>{
+  };
+  const openGmail=event=>{
     event.preventDefault();
     const email=AUTHOR_CONTACT.email.trim();
     if(!email){showToast('Hãy điền Gmail của tác giả trong AUTHOR_CONTACT.');return;}
     window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(email),'_blank','noopener,noreferrer');
-  });
+  };
+  document.getElementById('contactFacebook').addEventListener('click',openFacebook);
+  document.getElementById('contactGmail').addEventListener('click',openGmail);
 }
 initAuthorContact();
 
