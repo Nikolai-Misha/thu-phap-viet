@@ -1677,6 +1677,195 @@ button, input, textarea, select { color-scheme: light !important; }
   .admin-card-btn { padding-inline: 5px !important; font-size: .68rem !important; }
 }
 
+
+
+/* =========================================================
+   FINAL FIX — natural artwork sizing, universal rounded media,
+   icon-only auto-hiding video controls, and aligned floating actions.
+   ========================================================= */
+:root{
+  --floating-action-size:44px;
+  --floating-action-gap:9px;
+  --floating-action-bottom:24px;
+  --floating-action-right:22px;
+}
+
+/* Let each card follow its own image ratio and content height. */
+.gallery-grid{
+  align-items:start !important;
+  grid-auto-rows:max-content !important;
+}
+.gallery-grid > .card{
+  height:auto !important;
+  min-height:0 !important;
+  align-self:start !important;
+}
+.card-media{
+  width:100% !important;
+  height:auto !important;
+  aspect-ratio:var(--artwork-ratio, .92) !important;
+  overflow:hidden !important;
+  border-radius:16px !important;
+  clip-path:inset(0 round 16px);
+  background:#f4eee5 !important;
+}
+.card-media > img,
+.card-media > video{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  border-radius:14px !important;
+  clip-path:inset(0 round 14px);
+  overflow:hidden !important;
+  transform:none;
+}
+.card-body{
+  height:auto !important;
+  min-height:0 !important;
+  flex:0 0 auto !important;
+  justify-content:flex-start !important;
+  gap:0 !important;
+}
+.card-desc{
+  min-height:0 !important;
+  flex:0 0 auto !important;
+  margin:0 !important;
+}
+.card-meta{
+  margin-top:8px !important;
+  min-height:0 !important;
+  padding-top:7px !important;
+}
+.test-commerce{
+  min-height:32px !important;
+  height:auto !important;
+  margin-top:5px !important;
+  padding:0 !important;
+  border:0 !important;
+}
+.admin-card-actions{
+  min-height:0 !important;
+  margin-top:5px !important;
+  padding:0 !important;
+}
+
+/* Rounded image/video edges are applied to every artwork, including legacy records. */
+.product-main-media{
+  border-radius:22px !important;
+  overflow:hidden !important;
+  clip-path:inset(0 round 22px);
+}
+.product-main-media > img.product-main-visual,
+.product-main-media > video.product-main-visual{
+  border-radius:16px !important;
+  clip-path:inset(0 round 16px);
+  overflow:hidden !important;
+}
+.product-thumb,
+.product-thumb > img,
+.product-thumb > video{
+  overflow:hidden !important;
+  border-radius:12px !important;
+}
+.product-thumb > img,
+.product-thumb > video{
+  clip-path:inset(0 round 9px);
+}
+
+/* Native browser controls are removed; a single icon fades in briefly on interaction. */
+.product-main-media.has-icon-video,
+.lb-slide.has-icon-video{
+  position:relative !important;
+  isolation:isolate;
+}
+.product-main-media > video.product-main-visual{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain !important;
+}
+.media-icon-control{
+  position:absolute !important;
+  left:50% !important;
+  top:50% !important;
+  z-index:12 !important;
+  transform:translate(-50%,-50%) scale(.94) !important;
+  width:clamp(54px,7vw,76px) !important;
+  height:clamp(54px,7vw,76px) !important;
+  min-width:0 !important;
+  padding:0 !important;
+  display:grid !important;
+  place-items:center !important;
+  border:1px solid rgba(255,255,255,.7) !important;
+  border-radius:50% !important;
+  background:rgba(35,75,120,.82) !important;
+  color:#fff !important;
+  box-shadow:0 6px 24px rgba(20,35,55,.22) !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+  cursor:pointer !important;
+  transition:opacity .22s ease,transform .22s ease,visibility .22s ease !important;
+  -webkit-tap-highlight-color:transparent;
+}
+.media-icon-control .material-symbols-rounded{
+  font-size:clamp(30px,4vw,42px) !important;
+  line-height:1 !important;
+  color:#fff !important;
+}
+.has-icon-video.video-controls-visible > .media-icon-control{
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:auto !important;
+  transform:translate(-50%,-50%) scale(1) !important;
+}
+.product-video-control{backdrop-filter:blur(5px)}
+.lightbox-video-control{width:58px !important;height:58px !important}
+
+/* The three floating shortcuts form one evenly spaced right-hand column. */
+.contact-dock{
+  right:var(--floating-action-right) !important;
+  bottom:calc(var(--floating-action-bottom) + env(safe-area-inset-bottom)) !important;
+  gap:var(--floating-action-gap) !important;
+  z-index:230 !important;
+}
+.contact-dock .contact-tile{
+  width:var(--floating-action-size) !important;
+  height:var(--floating-action-size) !important;
+  min-width:var(--floating-action-size) !important;
+  min-height:var(--floating-action-size) !important;
+  border-radius:11px !important;
+}
+.admin-fab{
+  width:var(--floating-action-size) !important;
+  height:var(--floating-action-size) !important;
+  min-width:var(--floating-action-size) !important;
+  min-height:var(--floating-action-size) !important;
+  right:var(--floating-action-right) !important;
+  bottom:calc(var(--floating-action-bottom) + var(--floating-action-size) + var(--floating-action-size) + var(--floating-action-gap) + var(--floating-action-gap) + env(safe-area-inset-bottom)) !important;
+  border-radius:11px !important;
+  z-index:230 !important;
+  font-size:1.2rem !important;
+}
+
+@media(max-width:700px){
+  :root{
+    --floating-action-size:40px;
+    --floating-action-gap:7px;
+    --floating-action-bottom:12px;
+    --floating-action-right:max(10px,env(safe-area-inset-right));
+  }
+  .card-media{border-radius:14px !important;clip-path:inset(0 round 14px)}
+  .card-media > img,
+  .card-media > video{border-radius:12px !important;clip-path:inset(0 round 12px)}
+  .admin-fab{font-size:1.1rem !important}
+  .media-icon-control{width:56px !important;height:56px !important}
+}
+@media(prefers-reduced-motion:reduce){
+  .media-icon-control{transition:none !important}
+}
+
 </style>
 </head>
 <body>
@@ -2825,6 +3014,27 @@ function openProcessMedia(itemId, selectedMedia){
   if(mediaIndex>=0) goToMedia(mediaIndex);
 }
 
+function syncArtworkCardAspect(mediaBox, mediaElement){
+  if(!mediaBox || !mediaElement) return;
+  const applyNaturalRatio=()=>{
+    const width=mediaElement.tagName==='VIDEO'?mediaElement.videoWidth:mediaElement.naturalWidth;
+    const height=mediaElement.tagName==='VIDEO'?mediaElement.videoHeight:mediaElement.naturalHeight;
+    if(!width || !height) return;
+    // Preserve each artwork's own proportions while preventing extreme panorama/poster ratios
+    // from making gallery cards impractically shallow or excessively tall.
+    const ratio=Math.max(0.68,Math.min(1.68,width/height));
+    mediaBox.style.setProperty('--artwork-ratio',ratio.toFixed(4));
+    mediaBox.dataset.aspectReady='true';
+  };
+  const eventName=mediaElement.tagName==='VIDEO'?'loadedmetadata':'load';
+  mediaElement.addEventListener(eventName,applyNaturalRatio,{once:true});
+  if(mediaElement.tagName==='VIDEO'){
+    if(mediaElement.readyState>=1) applyNaturalRatio();
+  }else if(mediaElement.complete && mediaElement.naturalWidth){
+    applyNaturalRatio();
+  }
+}
+
 function renderGallery(){
   const items = getItems();
   const q = normalizeVi(currentSearch);
@@ -2903,6 +3113,9 @@ function renderGallery(){
       </div>`;
     card.addEventListener('click',()=>openProductPage(item.id));
     grid.appendChild(card);
+    const cardMediaBox=card.querySelector('.card-media');
+    const cardMediaElement=cardMediaBox?.querySelector('img,video');
+    syncArtworkCardAspect(cardMediaBox,cardMediaElement);
     requestAnimationFrame(()=>setTimeout(()=>card.classList.add('visible'),i*40+50));
   });
 }
@@ -2980,6 +3193,64 @@ function initProductDescriptionGestures(){
   },{passive:true});
 }
 
+function mountIconVideoControls(video, host, buttonClass='media-icon-control'){
+  if(!video || !host) return;
+  video.controls=false;
+  video.removeAttribute('controls');
+  video.playsInline=true;
+  video.setAttribute('playsinline','');
+  host.classList.add('has-icon-video');
+
+  const control=document.createElement('button');
+  control.type='button';
+  control.className=buttonClass;
+  control.setAttribute('aria-label','Phát video');
+  control.setAttribute('aria-pressed','false');
+  control.innerHTML='<span class="material-symbols-rounded" aria-hidden="true">play_arrow</span>';
+  host.appendChild(control);
+
+  let hideTimer=null;
+  const icon=control.querySelector('.material-symbols-rounded');
+  const refresh=()=>{
+    const playing=!video.paused && !video.ended;
+    icon.textContent=playing?'pause':'play_arrow';
+    control.setAttribute('aria-label',playing?'Tạm dừng video':'Phát video');
+    control.setAttribute('aria-pressed',String(playing));
+  };
+  const showBriefly=()=>{
+    host.classList.add('video-controls-visible');
+    clearTimeout(hideTimer);
+    hideTimer=setTimeout(()=>host.classList.remove('video-controls-visible'),1900);
+  };
+  const togglePlayback=async(event)=>{
+    if(event){event.preventDefault();event.stopPropagation();}
+    showBriefly();
+    try{
+      if(video.paused || video.ended){
+        if(video.ended) video.currentTime=0;
+        await video.play();
+      }else{
+        video.pause();
+      }
+    }catch(error){
+      console.warn('Không thể phát video:',error);
+      refresh();showBriefly();
+    }
+  };
+
+  control.addEventListener('click',togglePlayback);
+  video.addEventListener('click',togglePlayback);
+  video.addEventListener('play',()=>{refresh();showBriefly();});
+  video.addEventListener('pause',()=>{refresh();showBriefly();});
+  video.addEventListener('ended',()=>{refresh();showBriefly();});
+  host.addEventListener('pointermove',event=>{
+    if(event.pointerType==='mouse') showBriefly();
+  });
+  refresh();
+  // Show the play symbol on first view, then keep the video frame clean.
+  showBriefly();
+}
+
 function openProductPage(itemId){
   const item=getItems().find(entry=>String(entry.id)===String(itemId));
   if(!item)return;
@@ -3028,12 +3299,13 @@ function selectProductMedia(index){
   visual.className='product-main-visual';
   visual.src=m.src;
   if(m.type==='video'){
-    visual.controls=true;visual.playsInline=true;visual.preload='metadata';
+    visual.controls=false;visual.playsInline=true;visual.preload='metadata';
   }else{
     visual.alt=activeProductItem.title||'Tác phẩm thư pháp';visual.loading='eager';
     visual.decoding='async';
   }
   host.appendChild(visual);
+  if(m.type==='video') mountIconVideoControls(visual,host,'product-video-control');
   const countBadge=document.createElement('span');
   countBadge.className='product-media-count';
   countBadge.innerHTML=`<span class="material-symbols-rounded" aria-hidden="true">collections</span>${media.length} tư liệu`;
@@ -3129,10 +3401,13 @@ function renderLightbox(){
   track.innerHTML = ml.map((m,i)=>{
     const roleLabel = m.role==='final' ? '✦ Thành phẩm' : '🎞 Quá trình';
     if(m.type==='video'){
-      return `<div class="lb-slide"><span class="lb-slide-label">${roleLabel}</span><video src="${m.src}" ${i===0?'autoplay':''} controls playsinline style="max-width:92vw;max-height:72vh"></video></div>`;
+      return `<div class="lb-slide"><span class="lb-slide-label">${roleLabel}</span><video src="${m.src}" ${i===0?'autoplay':''} playsinline preload="metadata" style="max-width:92vw;max-height:72vh"></video></div>`;
     }
     return `<div class="lb-slide"><span class="lb-slide-label">${roleLabel}</span><img src="${m.src}" alt="" style="max-width:92vw;max-height:72vh;object-fit:contain"></div>`;
   }).join('');
+  track.querySelectorAll('.lb-slide video').forEach(video=>{
+    mountIconVideoControls(video,video.closest('.lb-slide'),'lightbox-video-control');
+  });
 
   // Set track width based on slide count
   track.style.width = (ml.length * 100) + '%';
