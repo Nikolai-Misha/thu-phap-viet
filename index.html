@@ -1528,6 +1528,155 @@ button, input, textarea, select { color-scheme: light !important; }
   .product-detail-description,.product-description-toggle,.product-description-toggle .material-symbols-rounded{transition:none !important}
 }
 
+
+
+/* =========================================================
+   FINAL POLISH — artwork corner radius, compact admin cards,
+   and add-artwork FAB matched to the contact shortcuts.
+   ========================================================= */
+/* Keep media corners visually consistent with their containing frames. */
+.card-media {
+  overflow: hidden !important;
+  border-radius: 16px 16px 0 0 !important;
+  background: #f4eee5 !important;
+}
+.card-media img,
+.card-media video {
+  border-radius: inherit !important;
+}
+.product-main-media {
+  overflow: hidden !important;
+  border-radius: 22px !important;
+  clip-path: inset(0 round 22px);
+}
+.product-main-media .product-main-visual,
+.product-main-media img,
+.product-main-media video {
+  border-radius: 16px !important;
+  clip-path: inset(0 round 16px);
+}
+.product-thumb {
+  overflow: hidden !important;
+  border-radius: 12px !important;
+}
+.product-thumb img,
+.product-thumb video {
+  border-radius: 8px !important;
+}
+
+/* Card content should flow naturally: do not pin metadata/actions to the bottom. */
+.card-body {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-items: stretch;
+  height: auto !important;
+  min-height: 0 !important;
+}
+.card-title { margin-bottom: 4px !important; }
+.card-desc {
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+}
+.card-meta {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap;
+  gap: 6px 8px !important;
+  min-height: 0 !important;
+  margin: 9px 0 0 !important;
+  padding: 8px 0 0 !important;
+  border-top: 1px solid var(--bg-surface-alt) !important;
+}
+.card-date { line-height: 1.35; }
+.card-type { flex: 0 0 auto; }
+.test-commerce {
+  flex: 0 0 auto !important;
+  min-height: 34px !important;
+  margin: 6px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  gap: 7px !important;
+}
+.test-commerce-btn {
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+}
+.admin-card-actions {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 7px !important;
+  margin: 6px 0 0 !important;
+  padding: 0 !important;
+}
+.admin-card-btn {
+  min-height: 34px !important;
+  padding: 7px 9px !important;
+  font-size: .76rem !important;
+}
+
+/* The Admin add button matches the Facebook/Gmail shortcut dimensions. */
+.admin-fab {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  right: 22px !important;
+  bottom: calc(24px + 2 * 44px + 9px + 10px) !important;
+  border-radius: 11px !important;
+  font-size: 1.25rem !important;
+  line-height: 1 !important;
+  transform: none;
+}
+.admin-fab:hover { transform: translateY(-2px) !important; }
+.admin-fab:active { transform: scale(.96) !important; }
+
+@media (max-width: 700px) {
+  .card-media { border-radius: 14px 14px 0 0 !important; }
+  .card-media img,
+  .card-media video { border-radius: inherit !important; }
+  .card-meta {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 5px 7px !important;
+    margin-top: 8px !important;
+    padding-top: 7px !important;
+  }
+  .card-date { font-size: .68rem !important; }
+  .card-type { font-size: .68rem !important; }
+  .test-commerce { margin-top: 5px !important; min-height: 32px !important; }
+  .test-commerce-btn {
+    flex-basis: 32px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+  }
+  .admin-card-actions { margin-top: 5px !important; gap: 6px !important; }
+  .admin-card-btn { min-height: 32px !important; padding: 6px 7px !important; font-size: .72rem !important; }
+  .admin-fab {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    right: max(10px, env(safe-area-inset-right)) !important;
+    bottom: calc(12px + 2 * 40px + 7px + 9px + env(safe-area-inset-bottom)) !important;
+    border-radius: 10px !important;
+    font-size: 1.15rem !important;
+  }
+}
+@media (max-width: 380px) {
+  .test-commerce-label { font-size: .46rem !important; }
+  .admin-card-btn { padding-inline: 5px !important; font-size: .68rem !important; }
+}
+
 </style>
 </head>
 <body>
