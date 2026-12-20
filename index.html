@@ -1379,6 +1379,155 @@ button, input, textarea, select { color-scheme: light !important; }
 #siteFooter p { max-width: 900px; margin-inline: auto; line-height: 1.65; white-space: normal; overflow-wrap: anywhere; }
 .contact-dock { right: max(10px, env(safe-area-inset-right)); bottom: calc(12px + env(safe-area-inset-bottom)); }
 
+
+
+/* ═══════════════════════════════════════════════════════════════
+   PRODUCT DETAIL REFINEMENT — large artwork + gesture description
+   ═══════════════════════════════════════════════════════════════ */
+.product-detail-layout{
+  grid-template-columns:minmax(0,1.18fr) minmax(320px,.82fr) !important;
+  align-items:start;
+  gap:clamp(22px,3.2vw,46px) !important;
+}
+.product-visual{min-width:0;width:100%}
+.product-main-media{
+  position:relative !important;
+  display:grid !important;
+  place-items:center !important;
+  width:100% !important;
+  height:clamp(440px,76svh,920px) !important;
+  min-height:440px !important;
+  max-height:920px !important;
+  padding:12px !important;
+  overflow:hidden !important;
+  background:#f2ece2 !important;
+  border:1px solid #e2d6c6 !important;
+  border-radius:22px !important;
+  isolation:isolate;
+}
+.product-main-media .product-main-visual{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  max-width:100% !important;
+  max-height:100% !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  margin:0 auto !important;
+  border-radius:12px;
+  background:transparent;
+  flex:none !important;
+}
+.product-media-count{
+  position:absolute;left:18px;bottom:18px;z-index:5;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 12px;border-radius:999px;
+  background:rgba(255,255,255,.94);color:#315f91;
+  border:1px solid #d9e3ef;box-shadow:0 4px 16px rgba(49,65,88,.14);
+  font:600 .78rem 'Google Sans Flex','Google Sans',sans-serif;
+  pointer-events:none;
+}
+.product-media-count .material-symbols-rounded{font-size:17px}
+.product-information{min-width:0}
+.product-detail-title{font-weight:700 !important;letter-spacing:-.025em}
+.product-detail-meta{
+  display:flex;flex-direction:column;align-items:stretch;gap:9px !important;
+  padding:14px 0 !important;margin:14px 0 16px;
+  border-top:1px solid #d9e2ee !important;border-bottom:1px solid #d9e2ee !important;
+  color:#31547c !important;font-family:'Google Sans Flex','Google Sans',sans-serif;
+}
+.product-meta-item{
+  display:flex;align-items:center;flex-wrap:wrap;gap:7px;
+  min-width:0;padding:9px 11px;border-radius:12px;
+  background:#edf3fa;border:1px solid #dbe6f2;
+  font-size:.88rem;font-weight:600;color:#46617f;
+}
+.product-meta-item .material-symbols-rounded{font-size:19px;color:#315f91}
+.product-meta-item strong{font-size:.94rem;font-weight:700;color:#234c79;font-variant-numeric:tabular-nums}
+.product-description-panel{
+  position:relative;min-width:0;margin:12px 0 18px;
+  border:1px solid #e3dacd;border-radius:16px;
+  background:linear-gradient(180deg,#fffefa,#faf5ed);
+  overflow:hidden;touch-action:pan-y;
+}
+.product-description-grab-area{
+  display:flex;align-items:center;justify-content:center;
+  height:25px;padding:5px 0 0;cursor:grab;touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.product-description-grabber{
+  display:block;width:42px;height:4px;border-radius:999px;
+  background:#c7d4e3;transition:width .2s ease,background .2s ease;
+}
+.product-description-grab-area:active .product-description-grabber{width:58px;background:#315f91}
+.product-description-panel.dragging .product-detail-description{transition:none !important}
+.product-detail-description{
+  box-sizing:border-box;
+  max-height:154px;overflow:hidden;
+  margin:0 !important;padding:14px 15px 8px !important;
+  color:#45413b !important;
+  font-family:'Google Sans Flex','Google Sans',sans-serif !important;
+  font-size:.98rem !important;font-weight:600 !important;line-height:1.78 !important;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+  opacity:1;
+  transition:max-height .48s cubic-bezier(.2,.7,.2,1),opacity .3s ease,padding .3s ease;
+}
+.product-detail-description.is-collapsed{
+  max-height:154px;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%);
+}
+.product-description-panel.expanded .product-detail-description{
+  max-height:5000px;
+  -webkit-mask-image:none;mask-image:none;
+  padding-bottom:12px !important;
+}
+.product-description-toggle{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;min-height:44px;padding:8px 14px;
+  border:0;border-top:1px solid #e5ddcf;
+  background:#f2f6fc;color:#315f91;
+  font:700 .86rem 'Google Sans Flex','Google Sans',sans-serif;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .2s ease,color .2s ease;
+}
+.product-description-toggle:hover,.product-description-toggle:active{background:#e4edfb;color:#244d7b}
+.product-description-toggle .material-symbols-rounded{font-size:20px;transition:transform .35s ease}
+.product-description-panel.expanded .product-description-toggle .material-symbols-rounded{transform:rotate(180deg)}
+.product-description-toggle[hidden]{display:none !important}
+.product-detail-actions{gap:10px !important}
+.product-detail-action{font-weight:700 !important}
+
+@media(max-width:760px){
+  .product-detail-layout{grid-template-columns:minmax(0,1fr) !important;gap:14px !important}
+  .product-main-media{
+    height:clamp(390px,68svh,760px) !important;
+    min-height:390px !important;max-height:760px !important;
+    padding:9px !important;border-radius:17px !important;
+  }
+  .product-main-media .product-main-visual{width:100% !important;height:100% !important;object-fit:contain !important}
+  .product-media-count{left:13px;bottom:13px;padding:7px 10px;font-size:.74rem}
+  .product-information{padding:8px 2px max(26px,env(safe-area-inset-bottom)) !important}
+  .product-detail-meta{gap:8px !important;margin:10px 0 13px;padding:11px 0 !important}
+  .product-meta-item{font-size:.84rem;padding:9px 10px}
+  .product-meta-item strong{font-size:.9rem}
+  .product-detail-description{font-size:.96rem !important;font-weight:600 !important;line-height:1.76 !important;max-height:142px;padding:13px 13px 7px !important}
+  .product-detail-description.is-collapsed{max-height:142px}
+  .product-description-panel.expanded .product-detail-description{max-height:5000px;padding:13px !important}
+  .product-description-toggle{min-height:46px;font-size:.88rem}
+  .product-detail-actions{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .product-detail-action{min-width:0;width:100%;white-space:normal;font-size:.86rem;padding:12px 8px}
+}
+@media(max-width:390px){
+  .product-main-media{height:clamp(350px,62svh,620px) !important;min-height:350px !important}
+  .product-detail-actions{grid-template-columns:minmax(0,1fr) !important}
+}
+@media(prefers-reduced-motion:reduce){
+  .product-detail-description,.product-description-toggle,.product-description-toggle .material-symbols-rounded{transition:none !important}
+}
+
 </style>
 </head>
 <body>
@@ -1482,7 +1631,14 @@ button, input, textarea, select { color-scheme: light !important; }
         <div class="product-eyebrow">Tác phẩm thư pháp chữ Quốc ngữ</div>
         <h1 class="product-detail-title" id="productDetailTitle"></h1>
         <div class="product-detail-meta" id="productDetailMeta"></div>
-        <div class="product-detail-description" id="productDetailDescription"></div>
+        <section class="product-description-panel" id="productDescriptionPanel" aria-label="Mô tả tác phẩm">
+          <div class="product-description-grab-area" id="productDescriptionGrabArea" aria-label="Vuốt để mở rộng hoặc thu gọn mô tả"><span class="product-description-grabber"></span></div>
+          <div class="product-detail-description is-collapsed" id="productDetailDescription"></div>
+          <button type="button" class="product-description-toggle" id="productDescriptionToggle" aria-expanded="false" onclick="toggleProductDescription()">
+            <span class="product-description-toggle-label">Xem thêm mô tả</span>
+            <span class="material-symbols-rounded" aria-hidden="true">keyboard_arrow_down</span>
+          </button>
+        </section>
         <div class="product-detail-actions">
           <button type="button" class="product-detail-action secondary" id="productAddCart"><span class="material-symbols-rounded">add_shopping_cart</span> Thêm vào giỏ</button>
           <button type="button" class="product-detail-action" id="productBuy"><span class="material-symbols-rounded">shopping_bag</span> Mua tác phẩm</button>
@@ -2603,6 +2759,78 @@ function renderGallery(){
 }
 
 
+function resetProductDescription(){
+  const panel=document.getElementById('productDescriptionPanel');
+  const desc=document.getElementById('productDetailDescription');
+  const toggle=document.getElementById('productDescriptionToggle');
+  if(!panel||!desc||!toggle)return;
+  panel.classList.remove('expanded');
+  desc.classList.add('is-collapsed');
+  toggle.setAttribute('aria-expanded','false');
+  toggle.querySelector('.product-description-toggle-label').textContent='Xem thêm mô tả';
+  toggle.querySelector('.material-symbols-rounded').textContent='keyboard_arrow_down';
+  // Mô tả ngắn không cần nút mở rộng.
+  toggle.hidden=(desc.textContent||'').trim().length<180;
+  initProductDescriptionGestures();
+}
+
+function toggleProductDescription(forceExpanded){
+  const panel=document.getElementById('productDescriptionPanel');
+  const desc=document.getElementById('productDetailDescription');
+  const toggle=document.getElementById('productDescriptionToggle');
+  if(!panel||!desc||!toggle)return;
+  const expanded=typeof forceExpanded==='boolean'?forceExpanded:!panel.classList.contains('expanded');
+  panel.classList.toggle('expanded',expanded);
+  desc.classList.toggle('is-collapsed',!expanded);
+  toggle.setAttribute('aria-expanded',String(expanded));
+  toggle.querySelector('.product-description-toggle-label').textContent=expanded?'Thu gọn mô tả':'Xem thêm mô tả';
+  toggle.querySelector('.material-symbols-rounded').textContent=expanded?'keyboard_arrow_up':'keyboard_arrow_down';
+}
+
+function initProductDescriptionGestures(){
+  const panel=document.getElementById('productDescriptionPanel');
+  const handle=document.getElementById('productDescriptionGrabArea');
+  const desc=document.getElementById('productDetailDescription');
+  if(!panel||!handle||!desc||handle.dataset.gestureReady==='true')return;
+  handle.dataset.gestureReady='true';
+  let startY=0,startHeight=0,dragging=false;
+  const collapsedHeight=154;
+  handle.addEventListener('touchstart',event=>{
+    if(!event.touches||event.touches.length!==1)return;
+    startY=event.touches[0].clientY;
+    startHeight=desc.getBoundingClientRect().height;
+    dragging=false;
+    panel.classList.add('dragging');
+  },{passive:true});
+  handle.addEventListener('touchmove',event=>{
+    if(!event.touches||event.touches.length!==1)return;
+    const delta=startY-event.touches[0].clientY;
+    if(Math.abs(delta)>4)dragging=true;
+    if(!dragging)return;
+    event.preventDefault();
+    const fullHeight=Math.max(desc.scrollHeight,collapsedHeight);
+    const nextHeight=Math.max(112,Math.min(fullHeight,startHeight+delta));
+    desc.style.maxHeight=nextHeight+'px';
+  },{passive:false});
+  handle.addEventListener('touchend',event=>{
+    panel.classList.remove('dragging');
+    if(!dragging){desc.style.maxHeight='';return;}
+    const endY=event.changedTouches?.[0]?.clientY??startY;
+    const delta=startY-endY;
+    const currentHeight=desc.getBoundingClientRect().height;
+    const shouldExpand=delta>36 || currentHeight>collapsedHeight*1.35;
+    const shouldCollapse=delta < -36;
+    if(shouldExpand)toggleProductDescription(true);
+    else if(shouldCollapse)toggleProductDescription(false);
+    else toggleProductDescription(panel.classList.contains('expanded'));
+    desc.style.maxHeight='';
+    dragging=false;
+  },{passive:true});
+  handle.addEventListener('touchcancel',()=>{
+    panel.classList.remove('dragging');desc.style.maxHeight='';dragging=false;
+  },{passive:true});
+}
+
 function openProductPage(itemId){
   const item=getItems().find(entry=>String(entry.id)===String(itemId));
   if(!item)return;
@@ -2618,8 +2846,9 @@ function openProductPage(itemId){
   title.textContent=item.title||'Tác phẩm thư pháp';
   const completion=item.time||item.completed_at||'';
   const created=item.createdAt||item.created_at||'';
-  meta.innerHTML=`${completion?`<span>✦ Hoàn thiện: <strong>${escHtml(completion)}</strong></span>`:''}${created?`<span>▦ Ngày đăng: ${escHtml(created)}</span>`:''}<span>${getMediaList(item).length} tư liệu</span>`;
+  meta.innerHTML=`${completion?`<span class="product-meta-item"><span class="material-symbols-rounded" aria-hidden="true">draw</span><span>Hoàn thiện</span><strong>${escHtml(completion)}</strong></span>`:''}${created?`<span class="product-meta-item"><span class="material-symbols-rounded" aria-hidden="true">calendar_month</span><span>Ngày đăng</span><strong>${escHtml(created)}</strong></span>`:''}`;
   desc.textContent=item.desc||item.description||'Tác phẩm thư pháp chữ Quốc ngữ của Thư pháp Thành An.';
+  resetProductDescription();
   const media=getMediaList(item).filter(m=>m.src);
   thumbs.innerHTML='';
   media.forEach((m,index)=>{
@@ -2643,10 +2872,24 @@ function selectProductMedia(index){
   const media=getMediaList(activeProductItem).filter(m=>m.src);
   if(!media.length)return;
   activeProductMediaIndex=Math.max(0,Math.min(index,media.length-1));
-  const m=media[activeProductMediaIndex];const host=document.getElementById('productMainMedia');host.innerHTML='';
-  const visual=m.type==='video'?document.createElement('video'):document.createElement('img');visual.src=m.src;
-  if(m.type==='video'){visual.controls=true;visual.playsInline=true;visual.preload='metadata'}else{visual.alt=activeProductItem.title||'Tác phẩm thư pháp';visual.loading='eager'}
+  const m=media[activeProductMediaIndex];
+  const host=document.getElementById('productMainMedia');
+  host.innerHTML='';
+  const visual=m.type==='video'?document.createElement('video'):document.createElement('img');
+  visual.className='product-main-visual';
+  visual.src=m.src;
+  if(m.type==='video'){
+    visual.controls=true;visual.playsInline=true;visual.preload='metadata';
+  }else{
+    visual.alt=activeProductItem.title||'Tác phẩm thư pháp';visual.loading='eager';
+    visual.decoding='async';
+  }
   host.appendChild(visual);
+  const countBadge=document.createElement('span');
+  countBadge.className='product-media-count';
+  countBadge.innerHTML=`<span class="material-symbols-rounded" aria-hidden="true">collections</span>${media.length} tư liệu`;
+  countBadge.setAttribute('aria-label',`${media.length} tư liệu của tác phẩm`);
+  host.appendChild(countBadge);
   document.querySelectorAll('.product-thumb').forEach((el,i)=>el.classList.toggle('active',i===activeProductMediaIndex));
 }
 function closeProductPage(){
