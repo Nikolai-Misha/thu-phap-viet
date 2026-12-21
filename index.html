@@ -337,7 +337,6 @@ header{
 .card-media{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--bg-surface-alt)}
 .card-media img,.card-media video{width:100%;height:100%;object-fit:cover;transition:transform 0.5s cubic-bezier(.4,0,.2,1);display:block}
 .card:hover .card-media img,.card:hover .card-media video{transform:scale(1.08)}
-.card-badge{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.60);backdrop-filter:blur(6px);color:#fff;font-size:.7rem;padding:4px 10px;border-radius:50px;display:flex;align-items:center;gap:4px}
 .card-body{display:flex;flex:1;flex-direction:column;min-width:0}
 .card:hover .card-body{background:var(--bg-surface)}
 .card-title{font-weight:600;font-size:.95rem;margin-bottom:4px;line-height:1.3;color:var(--text-primary)}
@@ -693,7 +692,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
 .card-desc{font-size:.86rem;line-height:1.55;color:var(--text-secondary);font-weight:500}
 .card-date{font-size:.78rem;color:var(--text-muted);font-weight:600}
 .card-type{font-size:.75rem;font-weight:700}
-.card-badge{font-size:.75rem;font-weight:650;padding:5px 11px}
 .empty{color:var(--text-secondary)}
 .empty p{font-weight:600}
 .setup-notice{max-width:none;width:calc(100% - 2 * var(--page-gutter));margin:14px var(--page-gutter) 0;font-weight:600}
@@ -3268,10 +3266,6 @@ function renderGallery(){
     const mixed = hasVideo && hasImage;
     const count = ml.length;
 
-    // Badge label
-    let badgeLabel = isVideo ? '🎬 Video' : '🖼 Ảnh';
-    if(mixed) badgeLabel = '🖼+🎬 Hỗn hợp';
-
     // Card type class
     let typeClass = isVideo ? 'vid' : 'img';
     let typeLabel = isVideo ? 'Video' : 'Ảnh';
@@ -3286,7 +3280,6 @@ function renderGallery(){
           ? `<video src="${first.src}" muted loop preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause();this.currentTime=0"></video>`
           : `<img src="${first.src}" alt="${escHtml(item.title)}" loading="lazy">`
         }
-        <div class="card-badge">${badgeLabel}</div>
         ${displayMediaTag(first.role)?`<div class="card-tag-badge">${escHtml(displayMediaTag(first.role))}</div>`:''}
         ${count>1?`<div class="card-media-count">📂 ${count} file</div>`:''}
       </div>
