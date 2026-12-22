@@ -130,21 +130,7 @@
   background:rgba(0,0,0,.58);color:#fff;
   font-size:.62rem;padding:2px 6px;border-radius:50px;
 }
-.upload-thumb-role{
-  position:absolute;left:3px;right:3px;bottom:3px;
-  border:0;border-radius:7px;padding:4px 2px;
-  background:rgba(0,0,0,.72);color:#fff;
-  font-family:var(--font-main);font-size:.56rem;font-weight:600;
-  cursor:pointer;white-space:nowrap;
-}
-.upload-thumb-role.process{background:rgba(25,75,130,.84)}
 .lb-slide{position:relative}
-.lb-slide-label{
-  position:absolute;top:12px;left:12px;z-index:5;
-  padding:5px 10px;border-radius:50px;
-  background:rgba(0,0,0,.62);color:#fff;
-  font-size:.72rem;font-weight:600;pointer-events:none;
-}
 .lb-random-btn{margin-top:12px;font-size:.78rem;padding:8px 14px}
 .upload-thumb-remove{
   position:absolute;top:3px;right:3px;
@@ -211,13 +197,6 @@
 }
 .lb-dot.active{background:#fff;width:20px;border-radius:50px}
 
-/* Card badge cho multi-media */
-.card-media-count{
-  position:absolute;bottom:10px;left:10px;
-  background:rgba(0,0,0,.55);backdrop-filter:blur(6px);
-  color:#fff;font-size:.68rem;padding:3px 10px;border-radius:50px;
-  display:flex;align-items:center;gap:4px;
-}
 
 /* ── RESET ── */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -1911,37 +1890,6 @@ button, input, textarea, select { color-scheme: light !important; }
 }
 .card-body{height:auto !important;min-height:0 !important;}
 .card-meta,.test-commerce,.admin-card-actions{flex-shrink:0 !important;}
-.card-tag-badge{
-  position:absolute;left:10px;top:10px;z-index:4;
-  max-width:calc(100% - 95px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  padding:5px 10px;border:1px solid rgba(49,95,155,.18);border-radius:999px;
-  background:rgba(245,248,255,.94);color:#315f91;
-  font:700 .68rem var(--font-main);box-shadow:0 2px 8px rgba(30,50,80,.10);
-  backdrop-filter:blur(8px);
-}
-
-/* Per-file optional tag editor in the Admin upload dialog. */
-.upload-thumb{
-  width:104px !important;height:auto !important;flex:0 0 104px !important;
-  display:flex !important;flex-direction:column !important;gap:6px !important;
-  overflow:visible !important;border:0 !important;transform:none !important;
-}
-.upload-thumb-preview{
-  position:relative;width:104px;height:104px;border:1.5px solid var(--color-outline);
-  border-radius:13px;overflow:hidden;background:#f4eee5;
-}
-.upload-thumb-preview>img,.upload-thumb-preview>video{
-  display:block;width:100%;height:100%;object-fit:contain;background:#f4eee5;
-}
-.upload-thumb-tag{
-  width:100%;min-width:0;height:32px;padding:5px 7px;
-  border:1px solid var(--color-outline);border-radius:9px;
-  background:#fff;color:#315f91;font:600 .68rem var(--font-main);
-  outline:none;
-}
-.upload-thumb-tag:focus{border-color:#315f9b;box-shadow:0 0 0 2px #dce8fb;}
-.upload-add{align-self:flex-start;flex:0 0 104px !important;width:104px !important;height:104px !important;}
-.upload-help{max-width:68ch;}
 
 /* Material You media player: icon buttons, tonal seek bar and fullscreen. */
 .product-main-media.has-icon-video,.lb-slide.has-icon-video{
@@ -2006,13 +1954,6 @@ button, input, textarea, select { color-scheme: light !important; }
   bottom:max(14px,env(safe-area-inset-bottom));
 }
 .lb-slide .material-video-controls{left:12px;right:12px;bottom:12px;}
-.product-media-tag{
-  position:absolute;left:12px;top:12px;z-index:8;max-width:calc(100% - 130px);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  padding:7px 12px;border:1px solid rgba(49,95,155,.18);border-radius:999px;
-  background:rgba(245,248,255,.94);color:#315f91;font:700 .78rem var(--font-main);
-  box-shadow:0 3px 12px rgba(25,45,75,.12);backdrop-filter:blur(10px);
-}
 
 @media(max-width:700px){
   :root{--gallery-column-gap:9px;--gallery-masonry-gap:9px;}
@@ -2025,7 +1966,6 @@ button, input, textarea, select { color-scheme: light !important; }
   .material-video-button{flex-basis:34px;width:34px;height:34px;min-width:34px;min-height:34px;}
   .material-video-button .material-symbols-rounded{font-size:21px;}
   .material-video-progress{height:5px;}
-  .product-media-tag{left:9px;top:9px;font-size:.7rem;padding:6px 9px;}
 }
 @media(prefers-reduced-motion:reduce){.material-video-controls,.material-video-button{transition:none !important;}}
 
@@ -2035,13 +1975,13 @@ button, input, textarea, select { color-scheme: light !important; }
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="logo" aria-label="Thư Pháp Thành An – Trang chủ">
+    <div class="logo" aria-label="Thư Pháp Thành An">
       <div class="logo-icon" aria-hidden="true">書</div>
       <div class="logo-copy">
         <span class="logo-text">Thư Pháp Thành An</span>
         <span class="logo-sub">Nghệ thuật chữ Quốc ngữ</span>
       </div>
-    </a>
+    </div>
 
     <div class="header-actions">
       <div class="search-wrap">
@@ -2242,12 +2182,6 @@ button, input, textarea, select { color-scheme: light !important; }
       <p><strong>Bấm để chọn</strong> hoặc kéo thả nhiều file vào đây</p>
       <p style="margin-top:4px;font-size:.75rem;color:var(--text-muted)">JPG, PNG, GIF, WebP, MP4, WebM · Tối đa 50MB/file</p>
     </div>
-    <p class="upload-help">Bạn có thể gắn nhãn riêng cho từng ảnh/video hoặc để trống. Nhãn hoàn toàn tùy chọn, ví dụ: Thành phẩm, Quá trình, Cận cảnh, Góc nghiêng, Hậu trường… Không phân biệt ảnh hay video.</p>
-    <datalist id="mediaTagSuggestions">
-      <option value="Thành phẩm"></option><option value="Quá trình"></option>
-      <option value="Cận cảnh"></option><option value="Góc nghiêng"></option>
-      <option value="Hậu trường"></option><option value="Đóng khung"></option>
-    </datalist>
     <input type="file" id="fileInput" accept="image/*,video/*" multiple style="display:none" onchange="handleFileSelect(this)">
     <div class="upload-thumbs" id="uploadThumbs"></div>
   </div>
@@ -2948,16 +2882,7 @@ function renderThumbs(){
     else previewBox.innerHTML=`<img src="${preview}" alt="">`;
     previewBox.insertAdjacentHTML('beforeend',`<span class="upload-thumb-badge">${m.type==='video'?'🎬':'🖼'} ${i+1}</span>
       <button type="button" class="upload-thumb-remove" onclick="removeMedia(${i},event)" title="Gỡ file" aria-label="Gỡ file ${i+1}">✕</button>`);
-    const tagInput=document.createElement('input');
-    tagInput.type='text';tagInput.className='upload-thumb-tag';
-    tagInput.setAttribute('list','mediaTagSuggestions');
-    tagInput.maxLength=32;tagInput.autocomplete='off';
-    tagInput.placeholder='Nhãn tùy chọn';
-    tagInput.value=displayMediaTag(m.role);
-    tagInput.setAttribute('aria-label',`Nhãn tùy chọn cho tư liệu ${i+1}`);
-    tagInput.addEventListener('input',()=>{if(selectedMedia[i])selectedMedia[i].role=tagInput.value;});
-    tagInput.addEventListener('click',event=>event.stopPropagation());
-    div.append(previewBox,tagInput);
+    div.append(previewBox);
     wrap.appendChild(div);
   });
   const add=document.createElement('button');
@@ -3003,7 +2928,7 @@ async function submitUpload(){
     const mediaRecords=[];
     for(const media of selectedMedia){
       if(media.existing && media.path){
-        mediaRecords.push({path:media.path,type:media.type,role:displayMediaTag(media.role),name:media.name||''});
+        mediaRecords.push({path:media.path,type:media.type,name:media.name||''});
         continue;
       }
       if(!media.file)throw new Error('Một tệp media không hợp lệ. Vui lòng chọn lại tệp đó.');
@@ -3013,7 +2938,7 @@ async function submitUpload(){
       });
       if(uploadError)throw uploadError;
       uploadedPaths.push(path);
-      mediaRecords.push({path,type:media.type,role:displayMediaTag(media.role),name:media.name||''});
+      mediaRecords.push({path,type:media.type,name:media.name||''});
     }
 
     const payload={
@@ -3280,8 +3205,6 @@ function renderGallery(){
           ? `<video src="${first.src}" muted loop preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause();this.currentTime=0"></video>`
           : `<img src="${first.src}" alt="${escHtml(item.title)}" loading="lazy">`
         }
-        ${displayMediaTag(first.role)?`<div class="card-tag-badge">${escHtml(displayMediaTag(first.role))}</div>`:''}
-        ${count>1?`<div class="card-media-count">📂 ${count} file</div>`:''}
       </div>
       <div class="card-body">
         <div class="card-title">${escHtml(item.title)}</div>
@@ -3567,13 +3490,6 @@ function selectProductMedia(index){
   countBadge.innerHTML=`<span class="material-symbols-rounded" aria-hidden="true">collections</span>${media.length} tư liệu`;
   countBadge.setAttribute('aria-label',`${media.length} tư liệu của tác phẩm`);
   host.appendChild(countBadge);
-  const mediaTag=displayMediaTag(m.role);
-  if(mediaTag){
-    const tagBadge=document.createElement('span');
-    tagBadge.className='product-media-tag';
-    tagBadge.textContent=mediaTag;
-    host.appendChild(tagBadge);
-  }
   document.querySelectorAll('.product-thumb').forEach((el,i)=>el.classList.toggle('active',i===activeProductMediaIndex));
 }
 function closeProductPage(){
@@ -3662,12 +3578,10 @@ function renderLightbox(){
   // Build slides
   const track = document.getElementById('lbTrack');
   track.innerHTML = ml.map((m,i)=>{
-    const roleLabel = displayMediaTag(m.role);
-    const roleMarkup = roleLabel ? `<span class="lb-slide-label">${escHtml(roleLabel)}</span>` : '';
     if(m.type==='video'){
-      return `<div class="lb-slide">${roleMarkup}<video src="${m.src}" ${i===0?'autoplay':''} playsinline preload="metadata" style="max-width:92vw;max-height:72vh"></video></div>`;
+      return `<div class="lb-slide"><video src="${m.src}" ${i===0?'autoplay':''} playsinline preload="metadata" style="max-width:92vw;max-height:72vh"></video></div>`;
     }
-    return `<div class="lb-slide">${roleMarkup}<img src="${m.src}" alt="" style="max-width:92vw;max-height:72vh;object-fit:contain"></div>`;
+    return `<div class="lb-slide"><img src="${m.src}" alt="" style="max-width:92vw;max-height:72vh;object-fit:contain"></div>`;
   }).join('');
   track.querySelectorAll('.lb-slide video').forEach(video=>{
     mountIconVideoControls(video,video.closest('.lb-slide'),'lightbox-video-control');
